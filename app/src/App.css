@@ -9,11 +9,15 @@
   --light-gray-bg-color: #F6F6F6;
 }
 
-/* main {
+.app-container {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-} */
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
 
 /* DECORATION BARS */
 /* .bar {
