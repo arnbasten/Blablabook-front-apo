@@ -18,6 +18,7 @@ export default function Register() {
         <div className='left-container'>
           <div className='bar desk-yellow'></div>
           <div className='background-image'></div>
+          <div className='bar desk-green'></div>
         </div>
         <section className='right-container'>
           <h1 className='form-title'>Inscrivez-vous</h1>

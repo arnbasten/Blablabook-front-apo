@@ -46,6 +46,7 @@ footer {
 /* responsive: 1024px */
 @media (min-width: 1024px) {
      footer .red {
+      visibility: visible;
       right: 0;
       height: 16px;
       width: 400px;
