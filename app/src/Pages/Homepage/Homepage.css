@@ -1,0 +1,55 @@
+main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* DECORATION BARS */
+.bar {
+  height: 17px;
+  width: 100vw;
+  background-color: var(--light-yellow-color);
+  margin-bottom: .5rem;
+}
+
+.yellow {
+  height: 17px;
+  width: 100vw;
+  background-color: var(--light-yellow-color);
+  margin-bottom: .5rem;
+}
+
+.red{
+  height: 11px;
+  width: 180px;
+  background-color: var(--brick-color);
+  border-radius: 0 3px 3px 0;
+  margin-bottom: .5rem;
+}
+
+.green{
+  height: 11px;
+  width: 88px;
+  background-color: var(--green-color);
+  border-radius: 0 3px 3px 0;
+}
+
+/* responsive: 1024px */
+@media (min-width: 1024px) {
+
+  main {
+    .yellow, .red {
+      visibility: hidden;
+      position: absolute;
+    }
+  } 
+
+  .green {
+    align-self: flex-end;
+    height: 20px;
+    width: 400px;
+    border-radius: 4px 0 0 4px;
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+  }
+}
