@@ -1,0 +1,144 @@
+/* PRESENTATION SECTION */
+.search-bar-container {
+  position: absolute;
+  top: 0;
+  transform: translateY(-50%);
+  width: 100%;
+}
+
+.search-bar {
+  border: solid .0625rem #EDCA8E;
+  border-radius: 5px;
+  padding: 0.4rem;
+  margin: 0 1rem;
+  width: 90%;
+}
+
+.search-icon {
+  position: absolute;
+  top: .5rem;
+  right: 1.875rem;
+}
+
+.search-bar::placeholder {
+    color: black;
+    font-size: 13px;
+    font-weight: 400;
+    opacity: 29%;
+    font-family: var(--title-font1);
+  }
+
+.presentation-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  margin-top: 0.5rem;
+
+  .desk_red {
+  visibility: hidden;
+  position: absolute;
+  }
+
+  .desk_yellow {
+    position: absolute;
+    visibility: hidden;
+  }
+}
+
+.presentation-section::before {
+  content: '';
+  opacity: 0.6;
+  background-image: url(src/assets/jessica-ruscello-OQSCtabGkSY-unsplash.jpg);
+  background-size: cover;
+  height: 15.5rem;
+  position: relative;
+  }
+
+.presentation-container {
+  background-color: rgba(255, 255, 255, 0.6);
+  height: 11.5rem;
+  min-width: 22.375rem;
+  margin: 2rem 1rem 0;
+  padding: 1.5rem 1.5rem;
+  text-align: center;
+  border-radius: 0.5rem 0.5rem 0 0;
+  position: absolute;
+  bottom: 0;
+
+    h1 {
+    font-size: 12px;
+    font-family: var(--title-font1);
+    margin-bottom: 0.5rem;
+    }
+
+    p {
+      font-size: 10px;
+      font-family: var(--font-alice);
+      margin-bottom: 0.5rem;
+    }
+}
+
+/* responsive: 1024px */
+@media (min-width: 1024px) {
+  
+/* presentation section */
+  .presentation-section::before {
+  content: '';
+  opacity: 0.6;
+  background-image: url(src/assets/jessica-ruscello-OQSCtabGkSY-unsplash.jpg);
+  background-size: cover;
+  height: 500px;
+  position: relative;
+  }
+
+  .search-bar-container {
+    visibility: hidden;
+  }
+
+  .presentation-section {
+    margin: 0;
+
+    .desk_yellow {
+      visibility: visible;
+      height: 30px;
+      width: 600px;
+      top: 0;
+      transform: translateY(-50%);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .desk_red {
+      visibility: visible;
+      height: 30px;
+      width: 600px;
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      transform: translateY(65%);
+      border-radius: 6px 0 0 6px;
+      background-color: var(--brick-color);
+    }
+  }
+
+  .presentation-container {
+    height: 20rem;
+    min-width: 22.375rem;
+    margin: 2rem 6rem 0;
+    padding: 1.5rem 1.5rem;
+    text-align: center;
+    border-radius: 10px;
+    align-self: center;
+    top: 0;
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 2rem;
+    }
+
+    p {
+      font-size: 16px;
+      margin-bottom: 1.5rem;
+    }
+  }
+}
