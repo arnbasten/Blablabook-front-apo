@@ -153,16 +153,6 @@ width: 100%;
   visibility: hidden;
 }
 
-.desk_red {
-  position: absolute;
-  visibility: hidden;
-}
-
-.books-card-container .yellow, .yellow2 {
-   position: absolute;
-  visibility: hidden;
-}
-
 /* BOOK-LIST SECTION */
 .books-list-section {
   display: flex;
@@ -251,15 +241,15 @@ footer {
 }
 
 .footer-links {
-  display: flex;
-  flex-direction: column;
+    display: flex;
+    flex-direction: column;
 
-  a {
-    font-family: var(--font-alice);
-    font-size: .8125rem;
-    color: black;
-    text-decoration: none;
-  }
+    a {
+      font-family: var(--font-alice);
+      font-size: .8125rem;
+      color: black;
+      text-decoration: none;
+    }
 }
 
 .footer-info {
@@ -269,3 +259,211 @@ footer {
   font-size: 11px;
   padding: 0.5rem;
 }
+
+/* responsive: 1024px */
+@media (min-width: 1024px) {
+  .presentation-section::before {
+  content: '';
+  opacity: 0.6;
+  background-image: url(src/assets/jessica-ruscello-OQSCtabGkSY-unsplash.jpg);
+  background-size: cover;
+  height: 500px;
+  position: relative;
+  }
+
+  .search-bar-container {
+    visibility: hidden;
+  }
+
+  main {
+    .yellow, .red {
+   visibility: hidden;
+   position: absolute;
+  }
+
+  
+    .desk_yellow {
+      visibility: visible;
+      height: 30px;
+      width: 600px;
+      position: absolute;
+      top: 0;
+      transform: translateY(-50%);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .desk_red {
+      visibility: visible;
+      height: 30px;
+      width: 600px;
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      transform: translateY(65%);
+      border-radius: 6px 0 0 6px;
+      background-color: var(--brick-color);
+    }
+    
+    .presentation-section {
+      margin: 0;
+    }
+  }
+
+  .green {
+    align-self: flex-end;
+    height: 20px;
+    width: 400px;
+    border-radius: 4px 0 0 4px;
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  
+  .header-nav {
+    height: 8rem;
+  }
+
+  .header-logo {
+    width: 14rem;
+    margin: 0 1.5rem;
+  }
+
+  .header-menu {
+    position: absolute;
+    visibility: hidden;
+  }
+
+  .header-nav-desktop {
+    visibility: visible;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    margin-right: 3rem;
+    width: 600px;
+
+    .search-bar-container {
+      visibility: visible;
+      position: relative;
+      transform: translateY(0);
+      margin-right: 0.5rem;
+
+      .search-bar {
+        border: solid 1px var(--beige-bg-color);
+        height: 31px;
+        width: 100%;
+        margin: 0;
+      }
+
+      .search-icon {
+        top: 0.3rem;
+        right: .4375rem;
+      }
+    }
+  }
+
+  .nav-button {
+    height: 30px;
+    width: 130px;
+    border: none;
+    background-color: var(--brick-color);
+    color: white;
+    font-family: var(--title-font1);
+    font-weight: 600;
+    font-size: 12px;
+    border-radius: 5px;
+    margin: 0.3rem;
+  }
+
+  .presentation-container {
+    height: 20rem;
+    min-width: 22.375rem;
+    margin: 2rem 6rem 0;
+    padding: 1.5rem 1.5rem;
+    text-align: center;
+    border-radius: 10px;
+    align-self: center;
+    top: 0;
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 2rem;
+    }
+
+    p {
+      font-size: 16px;
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  /* Books section */
+  .books-list-section {
+    align-items: flex-start;
+  }
+
+  .books-list-title {
+    font-size: 28px;
+    align-self: flex-start;
+    margin-left: 9rem;
+  }
+
+  .books-card-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    ul {
+      width: 80vw;
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      flex-direction: row;
+      justify-content: center;
+      align-self: center;
+      align-items: center;
+    }
+
+    .yellow {
+      visibility: visible;
+      top: 0;
+      transform: translateY(-50%);
+      height: 10px;
+      width: 700px;
+      border-radius: 0 5px 5px 0;
+    }
+
+    .yellow2 {
+      visibility: visible;
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      transform: translateY(110%);
+      height: 10px;
+      width: 600px;
+      border-radius: 5px 0 0 5px;
+    }
+  }
+
+  footer .red {
+      right: 0;
+      height: 16px;
+      width: 400px;
+      transform: translateY(-50%);
+      border-radius: 4px 0 0 4px;
+  }
+
+  .footer-logo {
+    width: 90px;
+    margin: 0 1.5rem;
+  }
+
+  .footer-links {
+    margin-right: 10rem;
+    a {
+      font-size: 14px;
+    }
+  }
+
+}
+
