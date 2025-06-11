@@ -1,10 +1,9 @@
 /* PRESENTATION SECTION */
 .search-bar-container {
-position: absolute;
-top: 0;
-transform: translateY(-50%);
-width: 100%;
-
+  position: absolute;
+  top: 0;
+  transform: translateY(-50%);
+  width: 100%;
 }
 
 .search-bar {
@@ -35,6 +34,16 @@ width: 100%;
   justify-content: center;
   position: relative;
   margin-top: 0.5rem;
+
+  .desk_red {
+  visibility: hidden;
+  position: absolute;
+  }
+
+  .desk_yellow {
+    position: absolute;
+    visibility: hidden;
+  }
 }
 
 .presentation-section::before {
@@ -87,11 +96,13 @@ width: 100%;
     visibility: hidden;
   }
 
+  .presentation-section {
+    margin: 0;
+
     .desk_yellow {
       visibility: visible;
       height: 30px;
       width: 600px;
-      position: absolute;
       top: 0;
       transform: translateY(-50%);
       border-radius: 0 6px 6px 0;
@@ -108,19 +119,6 @@ width: 100%;
       border-radius: 6px 0 0 6px;
       background-color: var(--brick-color);
     }
-    
-    .presentation-section {
-      margin: 0;
-    }
-
-
-  .green {
-    align-self: flex-end;
-    height: 20px;
-    width: 400px;
-    border-radius: 4px 0 0 4px;
-    margin-top: 1.5rem;
-    margin-bottom: 2rem;
   }
 
   .presentation-container {

@@ -9,13 +9,6 @@
   --light-gray-bg-color: #F6F6F6;
 }
 
-/* header {
-  display: flex;
-  flex-direction: column;
-  height: 5rem;
-  margin-bottom: 1rem;
-} */
-
 main {
   display: flex;
   flex-direction: column;
@@ -52,73 +45,6 @@ main {
   border-radius: 0 3px 3px 0;
 }
 
-.desk_yellow {
-  position: absolute;
-  visibility: hidden;
-}
-
-/* BOOK-LIST SECTION */
-.books-list-section {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 5rem;
-}
-
-.books-list-title {
-  font-size: 1.25rem;
-  font-family: var(--title-font2);
-  margin: 1rem;
-}
-
-.books-card-container {
-  background-color: var(--beige-bg-color);
-  width: 100vw;
-  
-  
-    ul {
-      list-style: none;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-}
-
-/* BOOK CARD */
-.book-card-container {
-  display: flex;
-  flex-direction: column;
-  width: 201px;
-  height: 343px;
-  margin: 2rem;
-  padding-top: 0.8rem;
-  background-color: var(--light-gray-bg-color);
-  border-radius: 10px;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.3);
-}
-
-.book-card-cover {
-  width: 176px;
-  height: 262px;
-  align-self: center;
-}
-
-.book-card-title {
-  padding: 0.2rem 1rem;
-  align-self: center;
-  font-family: var(--title-font1);
-  font-size: 1rem;
-}
-
-.book-card-review_link {
-  align-self: flex-end;
-  padding: 0 1rem 0.5rem;
-  font-family: var(--title-font2);
-  font-size: .875rem;
-  color: black;
-}
-
 /* responsive: 1024px */
 @media (min-width: 1024px) {
 
@@ -129,54 +55,13 @@ main {
     }
   } 
 
-    /* Books section */
-    .books-list-section {
-      align-items: flex-start;
-    }
-
-    .books-list-title {
-      font-size: 28px;
-      align-self: flex-start;
-      margin-left: 9rem;
-    }
-
-    .books-card-container {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      position: relative;
-      ul {
-        width: 80vw;
-        list-style: none;
-        padding: 0;
-        display: flex;
-        flex-wrap: wrap;
-        flex-direction: row;
-        justify-content: center;
-        align-self: center;
-        align-items: center;
-      }
-
-      .yellow {
-        visibility: visible;
-        top: 0;
-        transform: translateY(-50%);
-        height: 10px;
-        width: 700px;
-        border-radius: 0 5px 5px 0;
-      }
-
-      .yellow2 {
-        visibility: visible;
-        position: absolute;
-        right: 0;
-        bottom: 0;
-        transform: translateY(110%);
-        height: 10px;
-        width: 600px;
-        border-radius: 5px 0 0 5px;
-      }
-    }
-
+  .green {
+    align-self: flex-end;
+    height: 20px;
+    width: 400px;
+    border-radius: 4px 0 0 4px;
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
   }
+}
 
