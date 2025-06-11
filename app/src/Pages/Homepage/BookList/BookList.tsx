@@ -1,3 +1,6 @@
+// Components
+import BookCard from '../BookCard/BookCard';
+// Stylesheets
 import './BookList.css';
 
 export default function BookList() {
@@ -13,82 +16,22 @@ export default function BookList() {
           <div className='bar yellow'></div>
           <ul>
             <li>
-              <article className='book-card-container'>
-                <img
-                  className='book-card-cover'
-                  src='src/assets/book_covers/a_apollo.jpg'
-                  alt=''
-                />
-                <h3 className='book-card-title'>Titre livre</h3>
-                <a className='book-card-review_link' href=''>
-                  Avis
-                </a>
-              </article>
+              <BookCard />
             </li>
             <li>
-              <article className='book-card-container'>
-                <img
-                  className='book-card-cover'
-                  src='src/assets/book_covers/a_apollo.jpg'
-                  alt=''
-                />
-                <h3 className='book-card-title'>Titre livre</h3>
-                <a className='book-card-review_link' href=''>
-                  Avis
-                </a>
-              </article>
+              <BookCard />
             </li>
             <li>
-              <article className='book-card-container'>
-                <img
-                  className='book-card-cover'
-                  src='src/assets/book_covers/a_apollo.jpg'
-                  alt=''
-                />
-                <h3 className='book-card-title'>Titre livre</h3>
-                <a className='book-card-review_link' href=''>
-                  Avis
-                </a>
-              </article>
+              <BookCard />
             </li>
             <li>
-              <article className='book-card-container'>
-                <img
-                  className='book-card-cover'
-                  src='src/assets/book_covers/a_apollo.jpg'
-                  alt=''
-                />
-                <h3 className='book-card-title'>Titre livre</h3>
-                <a className='book-card-review_link' href=''>
-                  Avis
-                </a>
-              </article>
+              <BookCard />
             </li>
             <li>
-              <article className='book-card-container'>
-                <img
-                  className='book-card-cover'
-                  src='src/assets/book_covers/a_apollo.jpg'
-                  alt=''
-                />
-                <h3 className='book-card-title'>Titre livre</h3>
-                <a className='book-card-review_link' href=''>
-                  Avis
-                </a>
-              </article>
+              <BookCard />
             </li>
             <li>
-              <article className='book-card-container'>
-                <img
-                  className='book-card-cover'
-                  src='src/assets/book_covers/a_apollo.jpg'
-                  alt=''
-                />
-                <h3 className='book-card-title'>Titre livre</h3>
-                <a className='book-card-review_link' href=''>
-                  Avis
-                </a>
-              </article>
+              <BookCard />
             </li>
           </ul>
           {/* decoration bar */}
