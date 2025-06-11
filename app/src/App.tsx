@@ -20,6 +20,7 @@ export default function App() {
       <main>
         {/* presentation section avec background image*/}
         <section className='presentation-section'>
+          <div className='bar desk_yellow'></div>
           <div className='search-bar-container'>
             <input
               className='search-bar'
@@ -28,7 +29,7 @@ export default function App() {
             />
             <img
               className='search-icon'
-              src='src/assets/icons/search_24dp_CE6852_FILL0_wght400_GRAD0_opsz24.svg'
+              src='src/assets/icons/search_24dp_EDCA8E_FILL0_wght400_GRAD0_opsz24-2.svg'
               alt=''
             />
           </div>
@@ -42,7 +43,7 @@ export default function App() {
               <h1>Plus qu’une Bibliothèque, un Réseau de Lecteurs !</h1>
               <p>
                 Gérez votre bibliothèque, trouvez des pépites littéraires, et
-                échangez avec une communauté engagée. 
+                échangez avec une communauté engagée.
               </p>
               <p>
                 Pensée pour tous les amoureux des livres. Que vous souhaitiez
@@ -51,56 +52,104 @@ export default function App() {
                 lecteurs passionnés, BlaBlaBook vous offre un espace interactif
                 pour enrichir votre expérience littéraire.
               </p>
-              {/* décoration */}
-              <div></div>
-              <div></div>
-              <div></div>
             </div>
           </div>
+          <div className='bar desk_red'></div>
         </section>
+        {/* décoration */}
+        <div className='bar yellow'></div>
+        <div className='bar red'></div>
+        <div className='bar green'></div>
         {/* book list section */}
-        <section className='book-list-section'>
+        <section className='books-list-section'>
           <div>
-            <h2>Notre sélection</h2>
+            <h2 className='books-list-title'>Notre sélection</h2>
           </div>
-          <div>
+          <div className='books-card-container'>
+            {/* decoration bar */}
+            <div className='bar yellow'></div>
             <ul>
               <li>
-                <article>
-                  <img src='src/assets/book_covers/a_apollo.jpg' alt='' />
-                  <h3>Titre livre</h3>
-                  <a href=''>Avis</a>
+                <article className='book-card-container'>
+                  <img
+                    className='book-card-cover'
+                    src='src/assets/book_covers/a_apollo.jpg'
+                    alt=''
+                  />
+                  <h3 className='book-card-title'>Titre livre</h3>
+                  <a className='book-card-review_link' href=''>
+                    Avis
+                  </a>
                 </article>
               </li>
               <li>
-                <article>
-                  <img src='src/assets/book_covers/a_apollo.jpg' alt='' />
-                  <h3>Titre livre</h3>
-                  <a href=''>Avis</a>
+                <article className='book-card-container'>
+                  <img
+                    className='book-card-cover'
+                    src='src/assets/book_covers/a_apollo.jpg'
+                    alt=''
+                  />
+                  <h3 className='book-card-title'>Titre livre</h3>
+                  <a className='book-card-review_link' href=''>
+                    Avis
+                  </a>
                 </article>
               </li>
               <li>
-                <article>
-                  <img src='src/assets/book_covers/a_apollo.jpg' alt='' />
-                  <h3>Titre livre</h3>
-                  <a href=''>Avis</a>
+                <article className='book-card-container'>
+                  <img
+                    className='book-card-cover'
+                    src='src/assets/book_covers/a_apollo.jpg'
+                    alt=''
+                  />
+                  <h3 className='book-card-title'>Titre livre</h3>
+                  <a className='book-card-review_link' href=''>
+                    Avis
+                  </a>
                 </article>
               </li>
               <li>
-                <article>
-                  <img src='src/assets/book_covers/a_apollo.jpg' alt='' />
-                  <h3>Titre livre</h3>
-                  <a href=''>Avis</a>
+                <article className='book-card-container'>
+                  <img
+                    className='book-card-cover'
+                    src='src/assets/book_covers/a_apollo.jpg'
+                    alt=''
+                  />
+                  <h3 className='book-card-title'>Titre livre</h3>
+                  <a className='book-card-review_link' href=''>
+                    Avis
+                  </a>
                 </article>
               </li>
               <li>
-                <article>
-                  <img src='src/assets/book_covers/a_apollo.jpg' alt='' />
-                  <h3>Titre livre</h3>
-                  <a href=''>Avis</a>
+                <article className='book-card-container'>
+                  <img
+                    className='book-card-cover'
+                    src='src/assets/book_covers/a_apollo.jpg'
+                    alt=''
+                  />
+                  <h3 className='book-card-title'>Titre livre</h3>
+                  <a className='book-card-review_link' href=''>
+                    Avis
+                  </a>
+                </article>
+              </li>
+              <li>
+                <article className='book-card-container'>
+                  <img
+                    className='book-card-cover'
+                    src='src/assets/book_covers/a_apollo.jpg'
+                    alt=''
+                  />
+                  <h3 className='book-card-title'>Titre livre</h3>
+                  <a className='book-card-review_link' href=''>
+                    Avis
+                  </a>
                 </article>
               </li>
             </ul>
+            {/* decoration bar */}
+            <div className='bar yellow2'></div>
           </div>
         </section>
       </main>
