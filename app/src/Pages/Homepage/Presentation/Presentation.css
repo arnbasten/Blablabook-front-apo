@@ -39,11 +39,6 @@
   visibility: hidden;
   position: absolute;
   }
-
-  .desk_yellow {
-    position: absolute;
-    visibility: hidden;
-  }
 }
 
 .presentation-section::before {
@@ -98,15 +93,6 @@
 
   .presentation-section {
     margin: 0;
-
-    .desk_yellow {
-      visibility: visible;
-      height: 30px;
-      width: 600px;
-      top: 0;
-      transform: translateY(-50%);
-      border-radius: 0 6px 6px 0;
-    }
 
     .desk_red {
       visibility: visible;

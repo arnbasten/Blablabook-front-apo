@@ -53,22 +53,14 @@
   }
 
   .left-container {
+    position: relative;
     display: block;
     background-image: url("/src/assets/arif-riyanto-UD9nADGj2mc-unsplash\ \(1\).jpg");
     background-size: cover;
     width: 35%;
     height: 650px;
 
-    .desk_yellow {
-      display: block;
-      height: 30px;
-      width: 600px;
-      top: 0;
-      transform: translateY(-50%);
-      border-radius: 0 6px 6px 0;
-    }
-
-    .desk-green {
+    /* .desk-green {
       display: block;
       position: absolute;
       bottom: 0;
@@ -76,7 +68,7 @@
       width: 500px;
       border-radius: 0 4px 4px 0;
       transform: translateY(50%);
-    }
+    } */
   }
 
   .right-container {

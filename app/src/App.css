@@ -9,10 +9,10 @@
   --light-gray-bg-color: #F6F6F6;
 }
 
-.app-container {
+/* .app-container {
   display: flex;
   flex-direction: column;
-}
+} */
 
 /* main {
   flex: 1;

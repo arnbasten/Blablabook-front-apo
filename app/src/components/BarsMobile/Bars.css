@@ -1,10 +1,8 @@
 /* DECORATION BARS */
-.bar {
-  height: 17px;
-  /* width: 100%; */
+/* .bar {
   background-color: var(--light-yellow-color);
   margin-bottom: .5rem;
-}
+} */
 
 .yellow {
   height: 17px;
