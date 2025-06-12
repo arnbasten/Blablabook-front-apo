@@ -1,7 +1,11 @@
-//import "./LoginPage.css";
+import "./LoginPage.css";
 
 export default function Login() {
   return (
+    <>
+    <div className='bar yellow'></div>
+    <div className='bar red'></div>
+    <div className='bar green'></div>
     <div className="login-page-container">
       <img className="login-page-img" src="src/assets/arif-riyanto-UD9nADGj2mc-unsplash (1).jpg" alt="Une femme cherche un livre" />
       <div className="login-page-text">
@@ -19,6 +23,8 @@ export default function Login() {
           <button type="submit" className="button">Valider</button>
         </form>
       </div>
+    
     </div>
+    </>
   )
 }

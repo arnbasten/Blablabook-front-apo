@@ -23,14 +23,14 @@ main {
   margin-bottom: .5rem;
 }
 
-.yellow {
+.bar.yellow {
   height: 17px;
   width: 100vw;
   background-color: var(--light-yellow-color);
   margin-bottom: .5rem;
 }
 
-.red{
+.bar.red{
   height: 11px;
   width: 180px;
   background-color: var(--brick-color);
@@ -38,7 +38,7 @@ main {
   margin-bottom: .5rem;
 }
 
-.green{
+.bar.green{
   height: 11px;
   width: 88px;
   background-color: var(--green-color);
@@ -49,7 +49,7 @@ main {
 @media (min-width: 1024px) {
 
   main {
-    .yellow, .red {
+    .bar.yellow, .bar.red {
       visibility: hidden;
       position: absolute;
     }
