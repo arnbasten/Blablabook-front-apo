@@ -2,17 +2,14 @@
 import RegisterForm from './RegisterForm/RegisterForm';
 // Stylesheets
 import './Register.css';
+import Bars from '../../components/Bars/Bars';
 
 export default function Register() {
   return (
     <>
-      {/* TODO: refactor - le mettre dans header */}
+      {/* TODO: refactor - le mettre dans un composant */}
       {/* decoration */}
-      <div>
-        <div className='bar yellow'></div>
-        <div className='bar red'></div>
-        <div className='bar green'></div>
-      </div>
+      <Bars />
       <main className='main-container'>
         {/* Background image left block */}
         <div className='left-container'>

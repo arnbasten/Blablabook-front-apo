@@ -12,11 +12,11 @@
 .main-container {
  display: flex;
  flex-direction: row;
+ justify-content: center;
 }
 
 .left-container {
-  visibility: hidden;
-  position: absolute;
+  display: none;
 }
 
 .right-container {
@@ -38,27 +38,29 @@
   }
 }
 
+.yellow, .red, .green {
+    display: block;
+  }
+
 @media (min-width: 1024px) {
 
-  main {
-    justify-content: left;
+  .main-container {
+    justify-content: flex-start;
   }
 
   .yellow, .red, .green {
-    visibility: hidden;
-    position: absolute;
+    display: none;
   }
 
   .left-container {
-    visibility: visible;
-    position: relative;
+    display: block;
     background-image: url("/src/assets/arif-riyanto-UD9nADGj2mc-unsplash\ \(1\).jpg");
     background-size: cover;
     width: 35%;
     height: 650px;
 
     .desk_yellow {
-      visibility: visible;
+      display: block;
       height: 30px;
       width: 600px;
       top: 0;
@@ -67,6 +69,7 @@
     }
 
     .desk-green {
+      display: block;
       position: absolute;
       bottom: 0;
       background-color: var(--green-color);
