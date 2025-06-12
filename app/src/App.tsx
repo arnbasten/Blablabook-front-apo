@@ -12,12 +12,17 @@ export default function App() {
       <Header />
       <main>
         <Presentation />
-        {/* décoration */}
-        <div className='bar yellow'></div>
-        <div className='bar red'></div>
-        <div className='bar green'></div>
-        {/* Books section */}
-        <BookList />
+          <Routes>
+          {/* <Presentation /> */}
+          <Route path="/" element={<Presentation /> } /> 
+          {/* Books section */}
+          <BookList />
+          <Route path="/" element={<BookList />} /> 
+          <Route path="/login" element={<LoginPage />} /> 
+          {/* décoration */}
+          {/* <div className='bar yellow'></div>
+          <div className='bar red'></div>
+          <div className='bar green'></div> */}
       </main>
       <Footer />
     </>
