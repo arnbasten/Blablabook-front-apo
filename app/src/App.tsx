@@ -1,8 +1,10 @@
 // Components
 import Header from './components/Header/Header';
-import Presentation from './Pages/Homepage/Presentation/Presentation';
-import BookList from './Pages/Homepage/BookList/BookList';
+import Homepage from './Pages/Homepage/Homepage';
+import LoginPage from './Pages/LoginPage/LoginPage';
 import Footer from './components/Footer/Footer';
+
+import { Route, Routes } from 'react-router';
 // Stylesheets
 import './App.css';
 
@@ -11,18 +13,16 @@ export default function App() {
     <>
       <Header />
       <main>
-        <Presentation />
           <Routes>
-          {/* <Presentation /> */}
-          <Route path="/" element={<Presentation /> } /> 
-          {/* Books section */}
-          <BookList />
-          <Route path="/" element={<BookList />} /> 
+          
+          <Route path="/" element={<Homepage /> } /> 
+          
           <Route path="/login" element={<LoginPage />} /> 
           {/* décoration */}
           {/* <div className='bar yellow'></div>
           <div className='bar red'></div>
           <div className='bar green'></div> */}
+          </Routes>
       </main>
       <Footer />
     </>
