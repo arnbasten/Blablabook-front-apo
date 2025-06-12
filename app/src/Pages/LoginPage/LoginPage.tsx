@@ -1,0 +1,24 @@
+import "./LoginPage.css";
+
+export default function Login() {
+  return (
+    <div className="login-page-container">
+      <img className="login-page-img" src="src/assets/arif-riyanto-UD9nADGj2mc-unsplash (1).jpg" alt="Une femme cherche un livre" />
+      <div className="login-page-text">
+        <h1>Connectez-vous</h1>
+        <p>Tous les champs sont obligatoires</p>
+        <form action="">
+          <label>
+            <span>Pseudo / email</span>
+            <input name="email" type="email" required autoComplete="email"/>
+          </label>
+          <label >
+            <span>Mot de passe</span>
+            <input name="password" type="password" required autoComplete="current-password"/>
+          </label>
+          <button type="submit" className="button">Valider</button>
+        </form>
+      </div>
+    </div>
+  )
+}
