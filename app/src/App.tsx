@@ -5,8 +5,27 @@ import BookList from './Pages/Homepage/BookList/BookList';
 import Footer from './components/Footer/Footer';
 // Stylesheets
 import './App.css';
+// Hooks
+import { useEffect, useState } from 'react';
 
 export default function App() {
+  const [books, setBooks] = useState([]);
+
+  useEffect(() => {
+    fetch('http://localhost:4000/api/books')
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error('Server error');
+        }
+        return res.json();
+      })
+      .then((data) => {
+        console.log(data);
+
+        setBooks(data);
+      });
+  }, []);
+
   return (
     <>
       <Header />
