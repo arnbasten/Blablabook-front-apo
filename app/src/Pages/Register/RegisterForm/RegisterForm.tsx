@@ -1,9 +1,14 @@
+import { useState } from 'react';
 import * as api from '../../../services/api';
 // Stylesheets
 import './RegisterForm.css';
 
 export default function RegisterForm() {
+  // Variable d'état pour stocker les erreurs de chaque champs
+  const [errors, setErrors] = useState({});
+
   function handleSubmit(formData) {
+    // Recuperation des champs du formulaire
     const lastname = formData.get('lastname');
     const firstname = formData.get('firstname');
     const pseudo = formData.get('pseudo');
@@ -11,26 +16,38 @@ export default function RegisterForm() {
     const emailCheck = formData.get('email-check');
     const password = formData.get('password');
 
+    const fields = [lastname, firstname, pseudo, email, emailCheck, password];
+
+    const newErrors = {};
+
+    // Confirmation de l'email renseigné
     if (email !== emailCheck) {
-      console.log('Les emails ne sont pas identiques');
+      newErrors.email = 'Les emails ne sont pas identiques';
+      newErrors.emailCheck = 'Les emails ne sont pas identiques';
+    }
+    // verification pour s'assurer que tous les champs sont remplis
+    if (!lastname.trim()) newErrors.lastname = 'Le nom est requis.';
+    if (!firstname.trim()) newErrors.firstname = 'Le prénom est requis.';
+    if (!pseudo.trim()) newErrors.pseudo = 'Le pseudo est requis.';
+    if (!email.trim()) newErrors.email = "L'email est requis.";
+    if (!emailCheck.trim())
+      newErrors.emailCheck = "La confirmation de l'email est requise.";
+    if (!password.trim()) newErrors.password = 'Le mot de passe est requis.';
+
+    // Verifier si présence d'erreurs et si oui, les stocker dans variable d'état
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      console.log(newErrors);
       return;
     }
 
-    if (
-      !lastname ||
-      !firstname ||
-      !pseudo ||
-      !email ||
-      !emailCheck ||
-      !password
-    ) {
-      console.log('Tous les champs sont obligatoires.');
-      return;
-    }
+    // Si tout validé: reset de la variable d'état
+    setErrors({});
 
     const newUser = { lastname, firstname, pseudo, email, password };
 
     console.log(newUser);
+
     api.handleRegister(newUser);
   }
 

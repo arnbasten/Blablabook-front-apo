@@ -60,8 +60,13 @@
 @media (min-width: 1024px) {
 
   .form-container {
-    margin: 2rem 0;
+    margin: 2rem 2.5rem;
     width: 500px;
+    align-self: flex-start;
+
+    .form-button {
+      transform: translateX(75px);
+    }
   }
 
   .input-card {
