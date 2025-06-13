@@ -1,3 +1,14 @@
+:root {
+  --title-font1: 'Lexend Deca', sans-serif;
+  --title-font2: 'Quattrocento', serif;
+  --font-alice: 'Alice', serif;
+  --light-yellow-color: #EDCA8E;
+  --brick-color: #CE6852;
+  --green-color: #74866E;
+  --beige-bg-color: #E6E1DD;
+  --light-gray-bg-color: #F6F6F6;
+}
+
 .form-container {
   display: flex;
   flex-direction: column;
@@ -14,6 +25,7 @@
     font-size: 12px;
     border-radius: 5px;
     margin: 0.3rem;
+    cursor: pointer;
   }
 }
 
@@ -25,7 +37,7 @@
   label {
     font-family: var(--title-font1);
     font-weight: 600;
-    font-size: 12px;
+    font-size: 16px;
     margin-bottom: 0.2rem;
   }
 
@@ -35,6 +47,13 @@
     border: solid 1px var(--beige-bg-color);
     border-radius: 5px;
     height: 36px;
+    padding: 0.5rem;
+  }
+
+  input:focus {
+    border: solid 2px var(--light-yellow-color);
+    outline: var(--light-yellow-color);
+    font-size: 16px;
   }
 }
 
