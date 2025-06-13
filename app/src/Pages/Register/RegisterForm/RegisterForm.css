@@ -41,7 +41,7 @@
     margin-bottom: 0.2rem;
   }
 
-  input {
+  .input {
     margin-bottom: 1rem;
     width: 300px;
     border: solid 1px var(--beige-bg-color);
@@ -50,10 +50,24 @@
     padding: 0.5rem;
   }
 
-  input:focus {
+  .input-error {
+    width: 300px;
+    border: solid 1px var(--brick-color);
+    border-radius: 5px;
+    height: 36px;
+    padding: 0.5rem;
+  }
+
+  .input:focus {
     border: solid 2px var(--light-yellow-color);
     outline: var(--light-yellow-color);
     font-size: 16px;
+  }
+
+  .error-message {
+    margin-bottom: 1rem;
+    color: var(--brick-color);
+    font-weight: 600;
   }
 }
 

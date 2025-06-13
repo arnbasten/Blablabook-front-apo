@@ -8,6 +8,8 @@ export default function RegisterForm() {
   const [errors, setErrors] = useState({});
 
   function handleSubmit(formData) {
+    // TODO: regler reset quand messages d'erreur
+
     // Recuperation des champs du formulaire
     const lastname = formData.get('lastname');
     const firstname = formData.get('firstname');
@@ -16,8 +18,6 @@ export default function RegisterForm() {
     const emailCheck = formData.get('email-check');
     const password = formData.get('password');
 
-    const fields = [lastname, firstname, pseudo, email, emailCheck, password];
-
     const newErrors = {};
 
     // Confirmation de l'email renseigné
@@ -25,6 +25,7 @@ export default function RegisterForm() {
       newErrors.email = 'Les emails ne sont pas identiques';
       newErrors.emailCheck = 'Les emails ne sont pas identiques';
     }
+
     // verification pour s'assurer que tous les champs sont remplis
     if (!lastname.trim()) newErrors.lastname = 'Le nom est requis.';
     if (!firstname.trim()) newErrors.firstname = 'Le prénom est requis.';
@@ -55,27 +56,108 @@ export default function RegisterForm() {
     <form action={handleSubmit} className='form-container'>
       <div className='input-card'>
         <label htmlFor='lastname'>Nom</label>
-        <input type='text' id='lastname' name='lastname' />
+        {errors.lastname ? (
+          <input
+            className='input-error'
+            type='text'
+            id='lastname'
+            name='lastname'
+          />
+        ) : (
+          <input className='input' type='text' id='lastname' name='lastname' />
+        )}
+        {errors.lastname ? (
+          <p className='error-message'>{errors.lastname}</p>
+        ) : (
+          ''
+        )}
       </div>
       <div className='input-card'>
         <label htmlFor='firstname'>Prénom</label>
-        <input type='text' id='firstname' name='firstname' />
+        {errors.firstname ? (
+          <input
+            className='input-error'
+            type='text'
+            id='firstname'
+            name='firstname'
+          />
+        ) : (
+          <input
+            className='input'
+            type='text'
+            id='firstname'
+            name='firstname'
+          />
+        )}
+        {errors.firstname ? (
+          <p className='error-message'>{errors.firstname}</p>
+        ) : (
+          ''
+        )}
       </div>
       <div className='input-card'>
         <label htmlFor='pseudo'>Pseudo</label>
-        <input type='text' id='pseudo' name='pseudo' />
+        {errors.pseudo ? (
+          <input
+            className='input-error'
+            type='text'
+            id='pseudo'
+            name='pseudo'
+          />
+        ) : (
+          <input className='input' type='text' id='pseudo' name='pseudo' />
+        )}
+        {errors.pseudo ? <p className='error-message'>{errors.pseudo}</p> : ''}
       </div>
       <div className='input-card'>
         <label htmlFor='email'>Email</label>
-        <input type='email' id='email' name='email' />
+        {errors.email ? (
+          <input className='input-error' type='text' id='email' name='email' />
+        ) : (
+          <input className='input' type='text' id='email' name='email' />
+        )}
+        {errors.email ? <p className='error-message'>{errors.email}</p> : ''}
       </div>
       <div className='input-card'>
         <label htmlFor='email-check'>Confirmation email</label>
-        <input type='email' id='email-check' name='email-check' />
+        {errors.emailCheck ? (
+          <input
+            className='input-error'
+            type='text'
+            id='email-check'
+            name='email-check'
+          />
+        ) : (
+          <input
+            className='input'
+            type='text'
+            id='email-check'
+            name='email-check'
+          />
+        )}
+        {errors.emailCheck ? (
+          <p className='error-message'>{errors.emailCheck}</p>
+        ) : (
+          ''
+        )}
       </div>
       <div className='input-card'>
         <label htmlFor='password'>Mot de passe</label>
-        <input type='password' id='password' name='password' />
+        {errors.password ? (
+          <input
+            className='input-error'
+            type='text'
+            id='password'
+            name='password'
+          />
+        ) : (
+          <input className='input' type='text' id='password' name='password' />
+        )}
+        {errors.password ? (
+          <p className='error-message'>{errors.password}</p>
+        ) : (
+          ''
+        )}
       </div>
       <button type='submit' className='form-button'>
         Valider
