@@ -12,7 +12,19 @@ export default function RegisterForm() {
     const password = formData.get('password');
 
     if (email !== emailCheck) {
-      console.log('The emails are not identical');
+      console.log('Les emails ne sont pas identiques');
+      return;
+    }
+
+    if (
+      !lastname ||
+      !firstname ||
+      !pseudo ||
+      !email ||
+      !emailCheck ||
+      !password
+    ) {
+      console.log('Tous les champs sont obligatoires.');
       return;
     }
 
