@@ -1,9 +1,29 @@
+import * as api from '../../../services/api';
 // Stylesheets
 import './RegisterForm.css';
 
 export default function RegisterForm() {
+  function handleSubmit(formData) {
+    const lastname = formData.get('lastname');
+    const firstname = formData.get('firstname');
+    const pseudo = formData.get('pseudo');
+    const email = formData.get('email');
+    const emailCheck = formData.get('email-check');
+    const password = formData.get('password');
+
+    if (email !== emailCheck) {
+      console.log('The emails are not identical');
+      return;
+    }
+
+    const newUser = { lastname, firstname, pseudo, email, password };
+
+    console.log(newUser);
+    api.handleRegister(newUser);
+  }
+
   return (
-    <form className='form-container'>
+    <form action={handleSubmit} className='form-container'>
       <div className='input-card'>
         <label htmlFor='lastname'>Nom</label>
         <input type='text' id='lastname' name='lastname' />
@@ -28,7 +48,9 @@ export default function RegisterForm() {
         <label htmlFor='password'>Mot de passe</label>
         <input type='password' id='password' name='password' />
       </div>
-      <button className='form-button'>Valider</button>
+      <button type='submit' className='form-button'>
+        Valider
+      </button>
     </form>
   );
 }
