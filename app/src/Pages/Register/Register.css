@@ -75,6 +75,7 @@
     width: 60%;
     height: 650px;
     align-self: center;
+    margin-top: 3rem;
 
     .form-title {
       font-size: 40px;
