@@ -14,7 +14,6 @@ export default function BookList() {
     async function fetchBooks() {
       try {
         const data = await api.getBooks();
-        console.log(data);
         setBooks(data.books);
       } catch (error) {
         console.error(error);
@@ -23,7 +22,6 @@ export default function BookList() {
     fetchBooks();
   }, []);
 
-  console.log(books);
   return (
     <>
       {/* book list section */}
@@ -40,22 +38,6 @@ export default function BookList() {
                 <BookCard book={book} />
               </li>
             ))}
-
-            {/* <li>
-              <BookCard />
-            </li>
-            <li>
-              <BookCard />
-            </li>
-            <li>
-              <BookCard />
-            </li>
-            <li>
-              <BookCard />
-            </li>
-            <li>
-              <BookCard />
-            </li> */}
           </ul>
           {/* decoration bar */}
           <div className='bar yellow2'></div>
