@@ -6,7 +6,7 @@ export default function BookCard({ book }: BookCardProps) {
     <article className='book-card-container'>
       <img
         className='book-card-cover'
-        src='src/assets/book_covers/a_apollo.jpg'
+        src={book.picture}
         alt=''
       />
       <h3 className='book-card-title'>
