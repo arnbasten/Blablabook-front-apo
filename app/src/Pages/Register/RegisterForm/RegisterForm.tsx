@@ -2,10 +2,12 @@ import { useState } from 'react';
 import * as api from '../../../services/api';
 // Stylesheets
 import './RegisterForm.css';
+import { useNavigate } from 'react-router-dom';
 
 export default function RegisterForm() {
   // Variable d'état pour stocker les erreurs de chaque champs
   const [errors, setErrors] = useState({});
+  const navigate = useNavigate();
 
   function handleSubmit(formData) {
     // TODO: regler reset quand messages d'erreur
@@ -45,11 +47,13 @@ export default function RegisterForm() {
     // Si tout validé: reset de la variable d'état
     setErrors({});
 
+    // creation de user
     const newUser = { lastname, firstname, pseudo, email, password };
 
-    console.log(newUser);
-
     api.handleRegister(newUser);
+
+    // Rediriger vers la page connexion
+    navigate('/login');
   }
 
   return (
