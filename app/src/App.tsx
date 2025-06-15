@@ -17,7 +17,8 @@ export default function App() {
       <Routes>
         <Route path='/' element={<Homepage />} />
         <Route path='/register' element={<Register />} />
-        <Route path='' element={<BookDetails />}/>
+        {/* TODO: changer route */}
+        <Route path='/details' element={<BookDetails />}/>
       </Routes>
       <Footer />
     </div>
