@@ -31,7 +31,7 @@ export default function BookList() {
         </div>
         <div className='books-card-container'>
           {/* decoration bar */}
-          <div className='bar yellow'></div>
+          <div className='yellow1'></div>
           <ul>
             {books.map((book) => (
               <li key={book.id}>
@@ -40,7 +40,7 @@ export default function BookList() {
             ))}
           </ul>
           {/* decoration bar */}
-          <div className='bar yellow2'></div>
+          <div className='yellow2'></div>
         </div>
       </section>
     </>
