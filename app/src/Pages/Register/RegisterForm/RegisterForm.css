@@ -22,10 +22,15 @@
     color: white;
     font-family: var(--title-font1);
     font-weight: 600;
-    font-size: 12px;
+    font-size: 13px;
     border-radius: 5px;
     margin: 0.3rem;
     cursor: pointer;
+  }
+
+  .form-button:hover {
+    background-color: var(--green-color);
+    transition: 300ms;
   }
 }
 
