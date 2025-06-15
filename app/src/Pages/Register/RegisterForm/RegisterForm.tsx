@@ -9,8 +9,9 @@ export default function RegisterForm() {
   const [errors, setErrors] = useState({});
   const navigate = useNavigate();
 
-  function handleSubmit(formData) {
-    // TODO: regler reset quand messages d'erreur
+  function handleSubmit(e) {
+    e.preventDefault();
+    const formData = new FormData(e.target);
 
     // Recuperation des champs du formulaire
     const lastname = formData.get('lastname');
@@ -52,12 +53,15 @@ export default function RegisterForm() {
 
     api.handleRegister(newUser);
 
+    //Reset le formulaire
+    e.target.reset();
+
     // Rediriger vers la page connexion
     navigate('/login');
   }
 
   return (
-    <form action={handleSubmit} className='form-container'>
+    <form onSubmit={handleSubmit} className='form-container'>
       <div className='input-card'>
         <label htmlFor='lastname'>Nom</label>
         <div>
