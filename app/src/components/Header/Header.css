@@ -25,12 +25,14 @@
 .header-logo {
   width: 11rem;
   margin: 0 0.5rem;
+  cursor: pointer;
 }
 
 .header-menu {
   width: 3rem;
   height: 5rem;
   margin: 0 1rem;
+  cursor: pointer;
 }
 
 /* responsive: 1024px */
@@ -42,7 +44,6 @@
   .header-logo {
     width: 14rem;
     margin: 0 1.5rem;
-    cursor: pointer;
   }
 
   .header-menu {
@@ -73,9 +74,20 @@
         margin: 0;
       }
 
+      .search-bar:focus {
+        border: solid 2px var(--brick-color);
+        outline: var(--brick-color);
+      }
+
+      .search-bar::placeholder{
+        font-size: 15px;
+        font-family: var(--title-font1);
+      }
+
       .search-icon {
         top: 0.3rem;
         right: .4375rem;
+        cursor: pointer;
       }
     }
   }
