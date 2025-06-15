@@ -1,3 +1,14 @@
+:root {
+  --title-font1: 'Lexend Deca', sans-serif;
+  --title-font2: 'Quattrocento', serif;
+  --font-alice: 'Alice', serif;
+  --light-yellow-color: #EDCA8E;
+  --brick-color: #CE6852;
+  --green-color: #74866E;
+  --beige-bg-color: #E6E1DD;
+  --light-gray-bg-color: #F6F6F6;
+}
+
 /* FOOTER */
 footer {
   position: relative;
@@ -21,17 +32,22 @@ footer {
 
 .footer-logo {
   width: 60px;
+  cursor: pointer;
 }
 
 .footer-links {
     display: flex;
     flex-direction: column;
 
-    a {
+    .link {
       font-family: var(--font-alice);
       font-size: .8125rem;
       color: black;
       text-decoration: none;
+    }
+
+    .link:hover {
+      color: var(--brick-color);
     }
 }
 
@@ -46,6 +62,7 @@ footer {
 /* responsive: 1024px */
 @media (min-width: 1024px) {
      footer .red {
+      display: block;
       right: 0;
       height: 16px;
       width: 400px;

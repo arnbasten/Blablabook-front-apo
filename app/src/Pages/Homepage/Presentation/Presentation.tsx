@@ -1,3 +1,4 @@
+import DeskYellowBar from '../../../components/DeskYellowBar/DeskYellowBar';
 import './Presentation.css';
 
 export default function Presentation() {
@@ -5,7 +6,7 @@ export default function Presentation() {
     <>
       {/* presentation section avec background image*/}
       <section className='presentation-section'>
-        <div className='bar desk_yellow'></div>
+        <DeskYellowBar />
         <div className='search-bar-container'>
           <input
             className='search-bar'

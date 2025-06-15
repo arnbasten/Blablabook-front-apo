@@ -1,0 +1,25 @@
+main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* responsive: 1024px */
+@media (min-width: 1024px) {
+
+  main {
+    .yellow, .red {
+      visibility: hidden;
+      position: absolute;
+    }
+  } 
+
+  .green {
+    align-self: flex-end;
+    height: 20px;
+    width: 400px;
+    border-radius: 4px 0 0 4px;
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+  }
+}
