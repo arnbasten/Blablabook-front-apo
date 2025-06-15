@@ -50,6 +50,12 @@
     padding: 0.5rem;
   }
 
+  .input:focus, .input-error:focus {
+    border: solid 2px var(--light-yellow-color);
+    outline: var(--light-yellow-color);
+    font-size: 16px;
+  }
+
   .input-error {
     width: 300px;
     border: solid 1px var(--brick-color);
@@ -57,14 +63,8 @@
     height: 36px;
     padding: 0.5rem;
   }
-
-  .input:focus {
-    border: solid 2px var(--light-yellow-color);
-    outline: var(--light-yellow-color);
-    font-size: 16px;
-  }
-
 }
+
 .error-message {
   margin-bottom: 1rem;
   color: var(--brick-color);
@@ -74,10 +74,10 @@
 }
 
 .no-message {
-    font-size: 13px;
-    margin-bottom: 0rem;
-    color: black;
-    visibility: hidden;
+  font-size: 13px;
+  margin-bottom: 0rem;
+  color: black;
+  visibility: hidden;
   }
 
 @media (min-width: 1024px) {
@@ -112,15 +112,8 @@
   }
 
   .error-message {
-    font-size: 13px;
     margin-bottom: 0;
     text-align: left;
   }
-  
-  .no-message {
-    font-size: 13px;
-    margin-bottom: 0rem;
-    color: black;
-    visibility: hidden;
-  }
+ 
 }

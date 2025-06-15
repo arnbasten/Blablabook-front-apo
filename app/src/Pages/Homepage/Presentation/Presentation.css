@@ -44,8 +44,9 @@
 .presentation-section::before {
   content: '';
   opacity: 0.6;
-  background-image: url(src/assets/jessica-ruscello-OQSCtabGkSY-unsplash.jpg);
+  background-image: url('src/assets/jessica-ruscello-OQSCtabGkSY-unsplash.jpg');
   background-size: cover;
+  background-position: center;
   height: 15.5rem;
   position: relative;
   }
