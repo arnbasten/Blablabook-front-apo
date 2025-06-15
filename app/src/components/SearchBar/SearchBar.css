@@ -1,8 +1,10 @@
 .search-bar-container {
-    position: absolute;
-    top: 0;
-    transform: translateY(-50%);
-    width: 100%;
+    position: relative;
+    /* top: 0;
+    transform: translateY(-50%); */
+    width: 100vw;
+    margin: 3rem 0;
+    
   }
   
   .search-bar {

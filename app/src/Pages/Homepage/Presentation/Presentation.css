@@ -12,7 +12,7 @@
 }
 
 /* PRESENTATION SECTION */
-/* .search-bar-container {
+.search-bar-container {
   position: absolute;
   top: 0;
   transform: translateY(-50%);
@@ -45,7 +45,7 @@
 .search-bar:focus {
     border: solid 2px var(--dark-yellow);
     outline: var(--dark-yellow);
-  } */
+  }
 
 .presentation-section {
   display: flex;
@@ -107,10 +107,6 @@
   position: relative;
   }
 
-  /* .search-bar-container {
-    visibility: hidden;
-  } */
-
   .presentation-section {
     margin: 0;
 
@@ -125,6 +121,10 @@
       border-radius: 6px 0 0 6px;
       background-color: var(--brick-color);
     }
+  }
+
+  .search-bar-container {
+    visibility: hidden;
   }
 
   .presentation-container {

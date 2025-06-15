@@ -1,6 +1,5 @@
 // Components
 import DeskYellowBar from '../../../components/DeskYellowBar/DeskYellowBar';
-import SearchBar from '../../../components/SearchBar/SearchBar';
 // Stylesheets
 import './Presentation.css';
 
@@ -10,7 +9,18 @@ export default function Presentation() {
       {/* presentation section avec background image*/}
       <section className='presentation-section'>
         <DeskYellowBar />
-        <SearchBar />
+        <div className='search-bar-container'>
+          <input
+            className='search-bar'
+            type='text'
+            placeholder='Rechercher un livre'
+          />
+          <img
+            className='search-icon'
+            src='src/assets/icons/search_24dp_EDCA8E_FILL0_wght400_GRAD0_opsz24-2.svg'
+            alt=''
+          />
+        </div>
         {/* presentation section avec background blanc transparent*/}
         <div className='presentation-container'>
           {/* presentation image */}
