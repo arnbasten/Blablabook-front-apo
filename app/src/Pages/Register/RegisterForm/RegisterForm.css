@@ -37,7 +37,7 @@
   label {
     font-family: var(--title-font1);
     font-weight: 600;
-    font-size: 16px;
+    font-size: 13px;
     margin-bottom: 0.2rem;
   }
 
@@ -64,12 +64,21 @@
     font-size: 16px;
   }
 
-  .error-message {
-    margin-bottom: 1rem;
-    color: var(--brick-color);
-    font-weight: 600;
-  }
 }
+.error-message {
+  margin-bottom: 1rem;
+  color: var(--brick-color);
+  font-weight: 600;
+  font-size: 13px;
+  text-align: center;
+}
+
+.no-message {
+    font-size: 13px;
+    margin-bottom: 0rem;
+    color: black;
+    visibility: hidden;
+  }
 
 @media (min-width: 1024px) {
 
@@ -86,13 +95,32 @@
   .input-card {
     flex-direction: row;
     justify-content: space-between;
-    margin-bottom: 1rem;
+    margin-bottom: 0.5rem;
 
     label {
       margin-right: 1rem;
-      justify-self: start;
+      justify-self: center;
       width: 8rem;
       font-size: 14px;
+      padding-bottom: 0.5rem;
     }
+
+    .input {
+      margin-bottom: 0;
+      
+    }
+  }
+
+  .error-message {
+    font-size: 13px;
+    margin-bottom: 0;
+    text-align: left;
+  }
+  
+  .no-message {
+    font-size: 13px;
+    margin-bottom: 0rem;
+    color: black;
+    visibility: hidden;
   }
 }

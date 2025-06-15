@@ -56,108 +56,143 @@ export default function RegisterForm() {
     <form action={handleSubmit} className='form-container'>
       <div className='input-card'>
         <label htmlFor='lastname'>Nom</label>
-        {errors.lastname ? (
-          <input
-            className='input-error'
-            type='text'
-            id='lastname'
-            name='lastname'
-          />
-        ) : (
-          <input className='input' type='text' id='lastname' name='lastname' />
-        )}
-        {errors.lastname ? (
-          <p className='error-message'>{errors.lastname}</p>
-        ) : (
-          ''
-        )}
+        <div>
+          {errors.lastname ? (
+            <input
+              className='input-error'
+              type='text'
+              id='lastname'
+              name='lastname'
+            />
+          ) : (
+            <input
+              className='input'
+              type='text'
+              id='lastname'
+              name='lastname'
+            />
+          )}
+          {errors.lastname ? (
+            <p className='error-message'>{errors.lastname}</p>
+          ) : (
+            <p className='no-message'>pas de message d'erreur</p>
+          )}
+        </div>
       </div>
       <div className='input-card'>
         <label htmlFor='firstname'>Prénom</label>
-        {errors.firstname ? (
-          <input
-            className='input-error'
-            type='text'
-            id='firstname'
-            name='firstname'
-          />
-        ) : (
-          <input
-            className='input'
-            type='text'
-            id='firstname'
-            name='firstname'
-          />
-        )}
-        {errors.firstname ? (
-          <p className='error-message'>{errors.firstname}</p>
-        ) : (
-          ''
-        )}
+        <div>
+          {errors.firstname ? (
+            <input
+              className='input-error'
+              type='text'
+              id='firstname'
+              name='firstname'
+            />
+          ) : (
+            <input
+              className='input'
+              type='text'
+              id='firstname'
+              name='firstname'
+            />
+          )}
+          {errors.firstname ? (
+            <p className='error-message'>{errors.firstname}</p>
+          ) : (
+            <p className='no-message'>pas de message d'erreur</p>
+          )}
+        </div>
       </div>
       <div className='input-card'>
         <label htmlFor='pseudo'>Pseudo</label>
-        {errors.pseudo ? (
-          <input
-            className='input-error'
-            type='text'
-            id='pseudo'
-            name='pseudo'
-          />
-        ) : (
-          <input className='input' type='text' id='pseudo' name='pseudo' />
-        )}
-        {errors.pseudo ? <p className='error-message'>{errors.pseudo}</p> : ''}
+        <div>
+          {errors.pseudo ? (
+            <input
+              className='input-error'
+              type='text'
+              id='pseudo'
+              name='pseudo'
+            />
+          ) : (
+            <input className='input' type='text' id='pseudo' name='pseudo' />
+          )}
+          {errors.pseudo ? (
+            <p className='error-message'>{errors.pseudo}</p>
+          ) : (
+            <p className='no-message'>pas de message d'erreur</p>
+          )}
+        </div>
       </div>
       <div className='input-card'>
         <label htmlFor='email'>Email</label>
-        {errors.email ? (
-          <input className='input-error' type='text' id='email' name='email' />
-        ) : (
-          <input className='input' type='text' id='email' name='email' />
-        )}
-        {errors.email ? <p className='error-message'>{errors.email}</p> : ''}
+        <div>
+          {errors.email ? (
+            <input
+              className='input-error'
+              type='email'
+              id='email'
+              name='email'
+            />
+          ) : (
+            <input className='input' type='email' id='email' name='email' />
+          )}
+          {errors.email ? (
+            <p className='error-message'>{errors.email}</p>
+          ) : (
+            <p className='no-message'>pas de message d'erreur</p>
+          )}
+        </div>
       </div>
       <div className='input-card'>
         <label htmlFor='email-check'>Confirmation email</label>
-        {errors.emailCheck ? (
-          <input
-            className='input-error'
-            type='text'
-            id='email-check'
-            name='email-check'
-          />
-        ) : (
-          <input
-            className='input'
-            type='text'
-            id='email-check'
-            name='email-check'
-          />
-        )}
-        {errors.emailCheck ? (
-          <p className='error-message'>{errors.emailCheck}</p>
-        ) : (
-          ''
-        )}
+        <div>
+          {errors.emailCheck ? (
+            <input
+              className='input-error'
+              type='email'
+              id='email-check'
+              name='email-check'
+            />
+          ) : (
+            <input
+              className='input'
+              type='email'
+              id='email-check'
+              name='email-check'
+            />
+          )}
+          {errors.emailCheck ? (
+            <p className='error-message'>{errors.emailCheck}</p>
+          ) : (
+            <p className='no-message'>pas de message d'erreur</p>
+          )}
+        </div>
       </div>
       <div className='input-card'>
         <label htmlFor='password'>Mot de passe</label>
-        {errors.password ? (
-          <input
-            className='input-error'
-            type='text'
-            id='password'
-            name='password'
-          />
-        ) : (
-          <input className='input' type='text' id='password' name='password' />
-        )}
-        {errors.password ? (
-          <p className='error-message'>{errors.password}</p>
-        ) : (
-          ''
-        )}
+        <div>
+          {errors.password ? (
+            <input
+              className='input-error'
+              type='password'
+              id='password'
+              name='password'
+            />
+          ) : (
+            <input
+              className='input'
+              type='password'
+              id='password'
+              name='password'
+            />
+          )}
+          {errors.password ? (
+            <p className='error-message'>{errors.password}</p>
+          ) : (
+            <p className='no-message'>pas de message d'erreur</p>
+          )}
+        </div>
       </div>
       <button type='submit' className='form-button'>
         Valider
