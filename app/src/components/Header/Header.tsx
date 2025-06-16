@@ -1,6 +1,22 @@
+import { useNavigate } from 'react-router-dom';
+// Stylesheets
 import './Header.css';
 
 export default function Header() {
+  const navigate = useNavigate();
+
+  function handleLogoClick() {
+    navigate('/');
+  }
+
+  function handleRegisterButton() {
+    navigate('/register');
+  }
+
+  function handleLoginButton() {
+    navigate('/login');
+  }
+
   return (
     <header>
       <div className='header-nav'>
@@ -8,6 +24,7 @@ export default function Header() {
           className='header-logo'
           src='src/assets/BlaBlaBook_logo1.svg'
           alt='logo'
+          onClick={handleLogoClick}
         />
         <img
           className='header-menu'
@@ -28,8 +45,12 @@ export default function Header() {
               alt=''
             />
           </div>
-          <button className='nav-button'>Se connecter</button>
-          <button className='nav-button'>S'inscrire</button>
+          <button className='nav-button' onClick={handleLoginButton}>
+            Se connecter
+          </button>
+          <button className='nav-button' onClick={handleRegisterButton}>
+            S'inscrire
+          </button>
         </div>
       </div>
     </header>

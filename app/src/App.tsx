@@ -1,30 +1,26 @@
+import { Route, Routes } from 'react-router-dom';
 // Components
+import ResetScroll from './components/ResetScroll';
 import Header from './components/Header/Header';
-import Homepage from './Pages/Homepage/Homepage';
-import LoginPage from './Pages/LoginPage/LoginPage';
 import Footer from './components/Footer/Footer';
-
-import { Route, Routes } from 'react-router';
+import Homepage from './Pages/Homepage/Homepage';
+import Register from './Pages/Register/Register';
+import BookDetails from './Pages/BookDetails/BookDetails';
 // Stylesheets
 import './App.css';
 
 export default function App() {
   return (
-    <>
+    <div className='app-container'>
+      <ResetScroll />
       <Header />
-      <main>
-          <Routes>
-          
-          <Route path="/" element={<Homepage /> } /> 
-          
-          <Route path="/login" element={<LoginPage />} /> 
-          {/* décoration */}
-          {/* <div className='bar yellow'></div>
-          <div className='bar red'></div>
-          <div className='bar green'></div> */}
-          </Routes>
-      </main>
+      <Routes>
+        <Route path='/' element={<Homepage />} />
+        <Route path='/register' element={<Register />} />
+        {/* TODO: changer route */}
+        <Route path='/details' element={<BookDetails />}/>
+      </Routes>
       <Footer />
-    </>
+    </div>
   );
 }

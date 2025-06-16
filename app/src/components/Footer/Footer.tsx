@@ -1,6 +1,12 @@
+import { Link, useNavigate } from 'react-router-dom';
 import './Footer.css';
 
 export default function Footer() {
+  const navigate = useNavigate();
+
+  function handleLogoClick() {
+    navigate('/');
+  }
   return (
     <footer>
       {/* decoration */}
@@ -10,18 +16,35 @@ export default function Footer() {
           className='footer-logo'
           src='src/assets/BlaBlaBook_Logo2.svg'
           alt=''
+          onClick={handleLogoClick}
         />
         <div className='footer-links'>
-          <a href=''>A Propos</a>
-          <a href=''>Mentions Légales</a>
-          <a href=''>Politique de confidentialité</a>
-          <a href=''>Contact</a>
+          <Link className='link' to={{ pathname: '' }}>
+            A Propos
+          </Link>
+          <Link className='link' to={{ pathname: '' }}>
+            Mentions Légales
+          </Link>
+          <Link className='link' to={{ pathname: '' }}>
+            Politique de confidentialité
+          </Link>
+          <Link className='link' to={{ pathname: '' }}>
+            Contact
+          </Link>
         </div>
         <div className='footer-links'>
-          <a href=''>Accueil</a>
-          <a href=''>S'inscrire</a>
-          <a href=''>Se connecter</a>
-          <a href=''>Mon compte</a>
+          <Link className='link' to={{ pathname: '/' }}>
+            Accueil
+          </Link>
+          <Link className='link' to={{ pathname: '/register' }}>
+            S'inscrire
+          </Link>
+          <Link className='link' to={{ pathname: '/login' }}>
+            Se connecter
+          </Link>
+          <Link className='link' to={{ pathname: '' }}>
+            Mon compte
+          </Link>
         </div>
       </div>
       <div className='footer-info'>

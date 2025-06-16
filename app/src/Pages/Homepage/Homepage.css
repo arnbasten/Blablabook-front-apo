@@ -4,36 +4,6 @@ main {
   justify-content: space-between;
 }
 
-/* DECORATION BARS */
-/* .bar {
-  height: 17px;
-  width: 100vw;
-  background-color: var(--light-yellow-color);
-  margin-bottom: .5rem;
-}
-
-.yellow {
-  height: 17px;
-  width: 100vw;
-  background-color: var(--light-yellow-color);
-  margin-bottom: .5rem;
-}
-
-.red{
-  height: 11px;
-  width: 180px;
-  background-color: var(--brick-color);
-  border-radius: 0 3px 3px 0;
-  margin-bottom: .5rem;
-}
-
-.green{
-  height: 11px;
-  width: 88px;
-  background-color: var(--green-color);
-  border-radius: 0 3px 3px 0;
-} */
-
 /* responsive: 1024px */
 @media (min-width: 1024px) {
 
