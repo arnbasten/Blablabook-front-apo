@@ -36,6 +36,10 @@
   cursor: pointer;
 }
 
+.nav-search-bar-container {
+  display: none;
+}
+
 /* responsive: 1024px */
 @media (min-width: 1024px) {
   .header-nav {
@@ -61,12 +65,13 @@
     position: relative;
     margin-right: 3rem;
     width: 600px;
-
-    .search-bar-container {
-      visibility: visible;
+    
+    .nav-search-bar-container {
+      display: block;
       position: relative;
       transform: translateY(0);
       margin-right: 0.5rem;
+      width: 500px;
 
       .search-bar {
         border: solid 1px var(--beige-bg-color);

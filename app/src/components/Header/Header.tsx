@@ -33,7 +33,7 @@ export default function Header() {
         />
         {/* desktop version */}
         <div className='header-nav-desktop'>
-          <div className='search-bar-container'>
+          <div className='nav-search-bar-container'>
             <input
               className='search-bar'
               type='text'
