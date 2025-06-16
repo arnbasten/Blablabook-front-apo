@@ -9,7 +9,7 @@ export default function Presentation() {
       {/* presentation section avec background image*/}
       <section className='presentation-section'>
         <DeskYellowBar />
-        <div className='search-bar-container'>
+        <div className='search-bar-container-homepage'>
           <input
             className='search-bar'
             type='text'

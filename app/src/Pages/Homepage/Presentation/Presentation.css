@@ -12,7 +12,30 @@
 }
 
 /* PRESENTATION SECTION */
-.search-bar-container {
+.presentation-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  margin-top: 0.5rem;
+
+  .desk_red {
+  visibility: hidden;
+  position: absolute;
+  }
+}
+
+.presentation-section::before {
+  content: '';
+  opacity: 0.6;
+  background-image: url('src/assets/jessica-ruscello-OQSCtabGkSY-unsplash.jpg');
+  background-size: cover;
+  background-position: center;
+  height: 15.5rem;
+  position: relative;
+  }
+
+.search-bar-container-homepage {
   position: absolute;
   top: 0;
   transform: translateY(-50%);
@@ -45,29 +68,6 @@
 .search-bar:focus {
     border: solid 2px var(--dark-yellow);
     outline: var(--dark-yellow);
-  }
-
-.presentation-section {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
-  margin-top: 0.5rem;
-
-  .desk_red {
-  visibility: hidden;
-  position: absolute;
-  }
-}
-
-.presentation-section::before {
-  content: '';
-  opacity: 0.6;
-  background-image: url('src/assets/jessica-ruscello-OQSCtabGkSY-unsplash.jpg');
-  background-size: cover;
-  background-position: center;
-  height: 15.5rem;
-  position: relative;
   }
 
 .presentation-container {
@@ -123,7 +123,7 @@
     }
   }
 
-  .search-bar-container {
+  .search-bar-container-homepage {
     visibility: hidden;
   }
 
