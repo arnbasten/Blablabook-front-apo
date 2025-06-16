@@ -6,6 +6,7 @@ import Footer from './components/Footer/Footer';
 import Homepage from './Pages/Homepage/Homepage';
 import Register from './Pages/Register/Register';
 import BookDetails from './Pages/BookDetails/BookDetails';
+import Login from './Pages/LoginPage/LoginPage';
 // Stylesheets
 import './App.css';
 
@@ -17,6 +18,7 @@ export default function App() {
       <Routes>
         <Route path='/' element={<Homepage />} />
         <Route path='/register' element={<Register />} />
+        <Route path='/login' element={<Login />} />
         {/* TODO: changer route */}
         <Route path='/details' element={<BookDetails />}/>
       </Routes>
