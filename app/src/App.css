@@ -46,9 +46,9 @@ main {
 }
 
 /* responsive: 1024px */
-@media (min-width: 1024px) {
+/* @media (min-width: 1024px) {
 
-  main {
+  main { 
     .bar.yellow, .bar.red {
       visibility: hidden;
       position: absolute;
@@ -63,5 +63,5 @@ main {
     margin-top: 1.5rem;
     margin-bottom: 2rem;
   }
-}
+} */
 
