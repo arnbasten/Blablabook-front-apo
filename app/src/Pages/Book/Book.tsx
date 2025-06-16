@@ -1,5 +1,6 @@
 // Components
 import Bars from '../../components/BarsMobile/Bars';
+import DeskYellowBar from '../../components/DeskYellowBar/DeskYellowBar';
 import SearchBar from '../../components/SearchBar/SearchBar';
 // Stylesheets
 import './Book.css';
@@ -10,32 +11,38 @@ export default function Book() {
       {/* decoration */}
       <Bars />
       <main className='main-container'>
+        <DeskYellowBar />
         <div>
           <SearchBar />
           <section className='book-details-container'>
-            <img
-              className='book-cover'
-              src='https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1677027535i/7285601.jpg'
-              alt=''
-            />
-            <h1 className='book-title'>The Hunger Games</h1>
-            <p className='book-author'>Suzanne Collins</p>
-            <p>Edition: Première édition</p>
-            <p>Année: 2008</p>
-            <div className='rating'>
-              <p className='rating-number'></p>
+            <div className='book-cover'>
+              <img
+                src='https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1677027535i/7285601.jpg'
+                alt=''
+              />
             </div>
-            <a href='' className='review-quantity'>
-              2 avis
-            </a>
-            <button>Laisser un avis</button>
-            <button>À lire</button>
-            <button>Ajouter à une liste</button>
-            <p className='book-description'>
-              Un roman dystopique où des adolescents doivent s’affronter dans
-              une arène télévisée.
-            </p>
-            <p className='book-genres'>Genres</p>
+            <div className='book-info'>
+              <h1 className='book-title'>The Hunger Games</h1>
+              <p className='book-author'>Suzanne Collins</p>
+              <p>Edition: Première édition</p>
+              <p>Année: 2008</p>
+              <div className='rating'>
+                <p className='rating-number'></p>
+              </div>
+              <a href='' className='review-quantity'>
+                2 avis
+              </a>
+              <div className='button-container'>
+                <button>Laisser un avis</button>
+                <button>À lire</button>
+                <button>Ajouter à une liste</button>
+              </div>
+              <p className='book-description'>
+                Un roman dystopique où des adolescents doivent s’affronter dans
+                une arène télévisée.
+              </p>
+              <p className='book-genres'>Genres</p>
+            </div>
           </section>
           <section className='reviews-container'>
             <h2 className='reviews-title'>Avis</h2>
