@@ -3,6 +3,9 @@ import { handleLogin } from '../../services/api';
 import { useAuth } from '../../context/UserContext';
 import { useNavigate } from 'react-router-dom';
 import Button from '../../components/Button/Button';
+import DeskGreenBar from '../../components/DeskGreenBar/DeskGreenBar';
+import DeskYellowBar from '../../components/DeskYellowBar/DeskYellowBar';
+import Bars from '../../components/BarsMobile/Bars';
 
 export default function Login() {
   const { fetchUserData } = useAuth();
@@ -30,35 +33,36 @@ export default function Login() {
     navigate('/');
   }
   return (
-    <main className='main-container'>
-      <div className='bar yellow'></div>
-      <div className='bar red'></div>
-      <div className='bar green'></div>
-      <div className='img-container'>
-        <div className='bar desk_yellow'></div>
-        {/* <img className="login-page-img" src="src/assets/arif-riyanto-UD9nADGj2mc-unsplash (1).jpg" alt="Une femme cherche un livre" /> */}
-        <div className='bar desk_green'></div>
-      </div>
-      <div className='login-page-text'>
-        <h1>Connectez-vous</h1>
-        <p>Tous les champs sont obligatoires</p>
-        <form onSubmit={handleSubmit}>
-          <label>
-            <span>Email</span>
-            <input name='email' type='email' required autoComplete='email' />
-          </label>
-          <label>
-            <span>Mot de passe</span>
-            <input
-              name='password'
-              type='password'
-              required
-              autoComplete='current-password'
-            />
-          </label>
-          <Button type='submit'>Se connecter</Button>
-        </form>
-      </div>
-    </main>
+    <>
+      <Bars />
+      <main className='main-container'>
+        {/* decoration */}
+        <div className='img-container'>
+          <DeskYellowBar />
+          {/* <img className="login-page-img" src="src/assets/arif-riyanto-UD9nADGj2mc-unsplash (1).jpg" alt="Une femme cherche un livre" /> */}
+          <DeskGreenBar />
+        </div>
+        <div className='login-page-text'>
+          <h1>Connectez-vous</h1>
+          <p>Tous les champs sont obligatoires</p>
+          <form onSubmit={handleSubmit}>
+            <label>
+              <span>Email</span>
+              <input name='email' type='email' required autoComplete='email' />
+            </label>
+            <label>
+              <span>Mot de passe</span>
+              <input
+                name='password'
+                type='password'
+                required
+                autoComplete='current-password'
+              />
+            </label>
+            <Button type='submit'>Se connecter</Button>
+          </form>
+        </div>
+      </main>
+    </>
   );
 }
