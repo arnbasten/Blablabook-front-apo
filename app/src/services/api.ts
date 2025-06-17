@@ -1,28 +1,36 @@
-const API_URL = import.meta.env.VITE_API_URL;
+import axiosInstance from "./axios";
 // console.log(API_URL);
 
-export { getBooks, handleRegister };
+export { getBooks, handleRegister, handleLogin };
 
 async function getBooks() {
-  const response = await fetch(`${API_URL}/api/books?order=random&count=6`);
+  const response = await axiosInstance.get(`/books?order=random&count=6`);
 
-  if (!response.ok) {
+  if (response.status !== 200) {
     throw new Error(response.statusText);
   }
-  return await response.json();
+  return response.data;
 }
 
 async function handleRegister(newUser) {
   console.log(newUser);
-  
-  const response = await fetch(`${API_URL}/api/register`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(newUser)
-  });
 
-  if (!response.ok) {
+  const response = await axiosInstance.post(`/register`, newUser);
+
+
+  if (!response.status.toString().startsWith("2")) {
     throw new Error(response.statusText);
   }
-  return await response.json();
+  
+  return response.data;
+}
+
+async function handleLogin(email: string, password: string) {
+  const response = await axiosInstance.post(`/login`, { email, password });
+
+  if (!response.status.toString().startsWith("2")) {
+    throw new Error(response.statusText);
+  }
+
+  return response.data;
 }

@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { Route, Routes } from 'react-router-dom';
+import { useAuth } from './context/UserContext';
 // Components
 import ResetScroll from './components/ResetScroll';
 import Header from './components/Header/Header';
@@ -7,10 +9,19 @@ import Homepage from './Pages/Homepage/Homepage';
 import Register from './Pages/Register/Register';
 import BookDetails from './Pages/BookDetails/BookDetails';
 import Login from './Pages/LoginPage/LoginPage';
+import SearchResult from './Pages/SearchResults/SearchResults';
 // Stylesheets
 import './App.css';
 
 export default function App() {
+  const { fetchUserData } = useAuth();
+
+  useEffect(() => {
+    if (localStorage.getItem('token')) {
+      fetchUserData();
+    }
+  }, []);
+
   return (
     <div className='app-container'>
       <ResetScroll />
@@ -20,7 +31,8 @@ export default function App() {
         <Route path='/register' element={<Register />} />
         <Route path='/login' element={<Login />} />
         {/* TODO: changer route */}
-        <Route path='/details' element={<BookDetails />}/>
+        <Route path='/details' element={<BookDetails />} />
+        <Route path='/results' element={<SearchResult />} />
       </Routes>
       <Footer />
     </div>
