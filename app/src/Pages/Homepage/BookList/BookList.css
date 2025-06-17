@@ -51,7 +51,7 @@
     margin: 5rem 0 7rem;
   }
 
-.books-card-container {
+  .books-card-container {
     display: flex;
     flex-direction: column;
     justify-content: center;

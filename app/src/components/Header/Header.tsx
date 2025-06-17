@@ -1,9 +1,12 @@
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/UserContext';
 // Stylesheets
 import './Header.css';
 
 export default function Header() {
   const navigate = useNavigate();
+
+  const { user } = useAuth();
 
   function handleLogoClick() {
     navigate('/');
@@ -45,12 +48,18 @@ export default function Header() {
               alt=''
             />
           </div>
-          <button className='nav-button' onClick={handleLoginButton}>
-            Se connecter
-          </button>
-          <button className='nav-button' onClick={handleRegisterButton}>
-            S'inscrire
-          </button>
+          {user ? (
+            <div>Hello {user.firstname}</div>
+          ) : (
+            <>
+              <button className='nav-button' onClick={handleLoginButton}>
+                Se connecter
+              </button>
+              <button className='nav-button' onClick={handleRegisterButton}>
+                S'inscrire
+              </button>
+            </>
+          )}
         </div>
       </div>
     </header>
