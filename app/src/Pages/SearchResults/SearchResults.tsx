@@ -47,7 +47,13 @@ export default function SearchResult() {
         <h1 className='results-title'>Résultats de la recherche</h1>
         <SearchBar onChange={handleInputValue} onClick={handleSearchTerm} />
         <section className='results-section'>
-          {/* <BookCard book={} /> */}
+          <ul>
+            {filteredBooks.map((book) => (
+              <li key={book.id}>
+                <BookCard book={book} />
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
     </>
