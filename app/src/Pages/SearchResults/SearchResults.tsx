@@ -15,12 +15,12 @@ export default function SearchResult() {
   const [inputValue, setInputValue] = useState<string>('');
   const [searchTerm, setSearchTerm] = useState<string>('');
 
-  function handleInputValue(e) {
+  function handleInputValue(e: React.ChangeEvent<HTMLInputElement>) {
     setInputValue(e.target.value);
     // console.log(e.target.value);
   }
 
-  function handleSearchTerm(e) {
+  function handleSearchTerm() {
     setSearchTerm(inputValue);
   }
 
@@ -50,7 +50,11 @@ export default function SearchResult() {
           <ul>
             {filteredBooks.map((book) => (
               <li key={book.id}>
-                <BookCard book={book} />
+                <BookCard
+                  book={book}
+                  additionalTitleClassName='researched-book-title'
+                  additionalContainerClassName='researched-book-card'
+                />
               </li>
             ))}
           </ul>
