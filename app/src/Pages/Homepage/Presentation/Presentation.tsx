@@ -10,7 +10,7 @@ export default function Presentation() {
       {/* presentation section avec background image*/}
       <section className='presentation-section'>
         <DeskYellowBar />
-        <SearchBar />
+        <SearchBar additionalClassName='homepage' />
         {/* presentation section avec background blanc transparent*/}
         <div className='presentation-container'>
           {/* presentation image */}

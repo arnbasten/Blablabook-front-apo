@@ -1,0 +1,21 @@
+:root {
+  --title-font1: 'Lexend Deca', sans-serif;
+  --title-font2: 'Quattrocento', serif;
+  --font-alice: 'Alice', serif;
+  --light-yellow-color: #EDCA8E;
+  --brick-color: #CE6852;
+  --green-color: #74866E;
+  --beige-bg-color: #E6E1DD;
+  --light-gray-bg-color: #F6F6F6;
+  --dark-green: #4d5442;
+}
+
+.main-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.results-section {
+  min-height: 500px;
+  background-color: var(--light-yellow-color);
+}
