@@ -1,11 +1,43 @@
+import * as api from '../../services/api';
+import { useEffect, useState } from 'react';
 // Components
 import Bars from '../../components/BarsMobile/Bars';
 import DeskYellowBar from '../../components/DeskYellowBar/DeskYellowBar';
 import SearchBar from '../../components/SearchBar/SearchBar';
+import BookCard from '../Homepage/BookCard/BookCard';
 // Stylesheets
 import './SearchResults.css';
+// Types
+import type { Book } from '../../@types/books';
 
 export default function SearchResult() {
+  const [filteredBooks, setFilteredBooks] = useState<Book[]>([]);
+  const [inputValue, setInputValue] = useState<string>('');
+  const [searchTerm, setSearchTerm] = useState<string>('');
+
+  function handleInputValue(e) {
+    setInputValue(e.target.value);
+    // console.log(e.target.value);
+  }
+
+  function handleSearchTerm(e) {
+    setSearchTerm(inputValue);
+  }
+
+  useEffect(() => {
+    async function fetchFilteredBooks() {
+      try {
+        const data = await api.getFilteredBooks(searchTerm);
+        setFilteredBooks(data.books);
+        console.log(data.books);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    fetchFilteredBooks();
+  }, [searchTerm]);
+
   return (
     <>
       {/* décoration */}
@@ -13,8 +45,10 @@ export default function SearchResult() {
       <main className='main-container'>
         <DeskYellowBar />
         <h1 className='results-title'>Résultats de la recherche</h1>
-        <SearchBar />
-        <section className='results-section'></section>
+        <SearchBar onChange={handleInputValue} onClick={handleSearchTerm} />
+        <section className='results-section'>
+          {/* <BookCard book={} /> */}
+        </section>
       </main>
     </>
   );
