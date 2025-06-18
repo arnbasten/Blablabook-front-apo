@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+import * as api from '../../services/api';
 // Components
 import Bars from '../../components/BarsMobile/Bars';
 import Button from '../../components/Button/Button';
@@ -7,6 +9,21 @@ import SearchBar from '../../components/SearchBar/SearchBar';
 import './List.css';
 
 export default function List() {
+  const [userLists, setUserLists] = useState([]);
+  // TODO: continuer le get Lists
+  useEffect(() => {
+    async function fetchBooks() {
+      try {
+        const data = await api.getUserLists();
+        setUserLists(data);
+        console.log(data);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+    fetchBooks();
+  }, []);
+
   return (
     <>
       {/* decoration */}
