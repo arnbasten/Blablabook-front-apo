@@ -1,7 +1,7 @@
 import axiosInstance from "./axios";
 // console.log(API_URL);
 
-export { getBooks, handleRegister, handleLogin };
+export { getBooks, getUserList, handleRegister, handleLogin };
 
 async function getBooks() {
   const response = await axiosInstance.get(`/books?order=random&count=6`);
@@ -32,5 +32,14 @@ async function handleLogin(email: string, password: string) {
     throw new Error(response.statusText);
   }
 
+  return response.data;
+}
+
+async function getUserList() {
+  const response = await axiosInstance.get(`/me/list`);
+
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
   return response.data;
 }
