@@ -1,5 +1,6 @@
 import * as api from '../../services/api';
 import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 // Components
 import Bars from '../../components/BarsMobile/Bars';
 import DeskYellowBar from '../../components/DeskYellowBar/DeskYellowBar';
@@ -11,17 +12,25 @@ import './SearchResults.css';
 import type { Book } from '../../@types/books';
 
 export default function SearchResult() {
+  const query = useQuery();
+  const navigate = useNavigate();
+
+  const searchTerm = query.get('searchTerm') || '';
   const [filteredBooks, setFilteredBooks] = useState<Book[]>([]);
-  const [inputValue, setInputValue] = useState<string>('');
-  const [searchTerm, setSearchTerm] = useState<string>('');
+  const [inputValue, setInputValue] = useState<string>(searchTerm);
+
+  function useQuery() {
+    return new URLSearchParams(useLocation().search);
+  }
 
   function handleInputValue(e: React.ChangeEvent<HTMLInputElement>) {
     setInputValue(e.target.value);
-    // console.log(e.target.value);
   }
 
   function handleSearchTerm() {
-    setSearchTerm(inputValue);
+    if (inputValue.trim()) {
+      navigate(`/results?searchTerm=${encodeURIComponent(inputValue.trim())}`);
+    }
   }
 
   useEffect(() => {

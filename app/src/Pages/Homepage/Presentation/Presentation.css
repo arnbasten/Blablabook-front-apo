@@ -11,42 +11,6 @@
   --dark-yellow: #D38D26;
 }
 
-/* PRESENTATION SECTION */
-/* .search-bar-container {
-  position: absolute;
-  top: 0;
-  transform: translateY(-50%);
-  width: 100%;
-}
-
-.search-bar {
-  border: solid .0625rem #EDCA8E;
-  border-radius: 5px;
-  padding: 0.4rem;
-  margin: 0 1rem;
-  width: 90%;
-}
-
-.search-icon {
-  position: absolute;
-  top: .5rem;
-  right: 1.875rem;
-  cursor: pointer;
-}
-
-.search-bar::placeholder {
-    color: black;
-    font-size: 15px;
-    font-weight: 400;
-    opacity: 29%;
-    font-family: var(--title-font1);
-  }
-
-.search-bar:focus {
-    border: solid 2px var(--dark-yellow);
-    outline: var(--dark-yellow);
-  } */
-
 .presentation-section {
   display: flex;
   flex-direction: column;
