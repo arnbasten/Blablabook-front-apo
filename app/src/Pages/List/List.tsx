@@ -14,13 +14,16 @@ export default function List() {
       <main className='main-container'>
         <DeskYellowBar />
         <h1 className='list-title'>Nom de la liste</h1>
-        <SearchBar
-          placeholder='Rechercher un livre dans ma liste'
-          additionalClassName='list-search'
-        />
-        <Button type='button' additionalClassName='chose-lists-button'>
-          Mes listes
-        </Button>
+        <div className='search-container'>
+          <SearchBar
+            placeholder='Rechercher un livre dans ma liste'
+            additionalClassName='list-search'
+          />
+          <Button type='button' additionalClassName='chose-lists-button'>
+            Mes listes
+          </Button>
+        </div>
+
         <section className='results-section'>
           <ul>
             {/* {filteredBooks.map((book) => (
