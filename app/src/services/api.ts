@@ -1,10 +1,22 @@
 import axiosInstance from "./axios";
 // console.log(API_URL);
 
-export { getBooks, handleRegister, handleLogin };
+export { getBooks, handleRegister, handleLogin, getFilteredBooks };
 
 async function getBooks() {
   const response = await axiosInstance.get(`/books?order=random&count=6`);
+
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+// GET résultats de la recherche
+async function getFilteredBooks(searchTerm) {
+  const count = 10;
+  const page = 1;
+  const response = await axiosInstance.get(`/books?searchTerm=${searchTerm}&count=${count}&page=${page}`);
 
   if (response.status !== 200) {
     throw new Error(response.statusText);

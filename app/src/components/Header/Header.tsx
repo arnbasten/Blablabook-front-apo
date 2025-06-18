@@ -2,8 +2,10 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/UserContext';
 // Stylesheets
 import './Header.css';
+import { useState } from 'react';
 
 export default function Header() {
+  const [inputValue, setInputValue] = useState<string>('');
   const navigate = useNavigate();
 
   const { user } = useAuth();
@@ -18,6 +20,16 @@ export default function Header() {
 
   function handleLoginButton() {
     navigate('/login');
+  }
+
+  function handleInputValue(e: React.ChangeEvent<HTMLInputElement>) {
+    setInputValue(e.target.value);
+  }
+
+  function handleSearchTerm() {
+    if (inputValue.trim()) {
+      navigate(`/results?searchTerm=${encodeURIComponent(inputValue.trim())}`);
+    }
   }
 
   return (
@@ -41,11 +53,13 @@ export default function Header() {
               className='search-bar'
               type='text'
               placeholder='Rechercher un livre'
+              onChange={handleInputValue}
             />
             <img
               className='search-icon'
               src='src/assets/icons/search_24dp_CE6852_FILL0_wght400_GRAD0_opsz24.svg'
               alt=''
+              onClick={handleSearchTerm}
             />
           </div>
           {user ? (
