@@ -1,0 +1,23 @@
+:root {
+  --title-font1: 'Lexend Deca', sans-serif;
+  --title-font2: 'Quattrocento', serif;
+  --font-alice: 'Alice', serif;
+  --light-yellow-color: #EDCA8E;
+  --brick-color: #CE6852;
+  --green-color: #74866E;
+  --beige-bg-color: #E6E1DD;
+  --light-gray-bg-color: #F6F6F6;
+  --dark-green: #4d5442;
+}
+
+.list-title {
+  font-family: var(--title-font2);
+  font-size: 24px;
+  margin: 2rem 0 1rem;
+}
+
+.chose-lists-button {
+  margin: 1.5rem 0;
+  width: 100px;
+  background-color: var(--green-color);
+}

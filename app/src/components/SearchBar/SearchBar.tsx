@@ -9,12 +9,7 @@ export default function SearchBar(props: SearchBarProps) {
 
   return (
     <div className={`search-bar-container ${additionalClassName}`}>
-      <input
-        className='search-bar'
-        type='text'
-        placeholder='Rechercher un livre'
-        {...rest}
-      />
+      <input className='search-bar' type='text' {...rest} />
       <img
         className='search-icon'
         src='src/assets/icons/search_24dp_EDCA8E_FILL0_wght400_GRAD0_opsz24-2.svg'

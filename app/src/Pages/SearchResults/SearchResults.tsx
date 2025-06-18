@@ -54,7 +54,11 @@ export default function SearchResult() {
       <main className='main-container'>
         <DeskYellowBar />
         <h1 className='results-title'>Résultats de la recherche</h1>
-        <SearchBar onChange={handleInputValue} onClick={handleSearchTerm} />
+        <SearchBar
+          placeholder='Rechercher un livre'
+          onChange={handleInputValue}
+          onClick={handleSearchTerm}
+        />
         <section className='results-section'>
           <ul>
             {filteredBooks.map((book) => (

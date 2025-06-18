@@ -25,6 +25,7 @@ export default function Presentation() {
       <section className='presentation-section'>
         <DeskYellowBar />
         <SearchBar
+          placeholder='Rechercher un livre'
           additionalClassName='homepage'
           onChange={handleInputValue}
           onClick={handleSearchTerm}
