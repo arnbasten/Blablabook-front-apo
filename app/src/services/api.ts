@@ -46,8 +46,10 @@ async function handleLogin(email: string, password: string) {
   return response.data;
 }
 
-async function getUserLists() {
-  const response = await axiosInstance.get(`/me/list`);
+async function getUserLists(listId: string) {
+  console.log(listId);
+  
+  const response = await axiosInstance.get(`/me/list/${listId}`);
 
    if (!response.status.toString().startsWith("2")) {
     throw new Error(response.statusText);

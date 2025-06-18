@@ -1,28 +1,33 @@
 import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import * as api from '../../services/api';
 // Components
 import Bars from '../../components/BarsMobile/Bars';
 import Button from '../../components/Button/Button';
 import DeskYellowBar from '../../components/DeskYellowBar/DeskYellowBar';
 import SearchBar from '../../components/SearchBar/SearchBar';
+import BookCard from '../Homepage/BookCard/BookCard';
 // Stylesheets
 import './List.css';
+import type { Book } from '../../@types/books';
 
 export default function List() {
-  const [userLists, setUserLists] = useState([]);
-  // TODO: continuer le get Lists
+  const { listId } = useParams();
+
+  const [userBooksList, setUserBooksList] = useState<Book[]>([]);
+
   useEffect(() => {
     async function fetchBooks() {
       try {
-        const data = await api.getUserLists();
-        setUserLists(data);
-        console.log(data);
+        const data = await api.getUserLists(listId);
+        setUserBooksList(data.books);
+        console.log(data.books);
       } catch (error) {
         console.error(error);
       }
     }
     fetchBooks();
-  }, []);
+  }, [listId]);
 
   return (
     <>
@@ -43,15 +48,11 @@ export default function List() {
 
         <section className='results-section'>
           <ul>
-            {/* {filteredBooks.map((book) => (
-                      <li key={book.id}>
-                        <BookCard
-                          book={book}
-                          additionalTitleClassName='researched-book-title'
-                          additionalContainerClassName='researched-book-card'
-                        />
-                      </li>
-                    ))} */}
+            {userBooksList.map((book) => (
+              <li key={book.id}>
+                <BookCard book={book} />
+              </li>
+            ))}
           </ul>
         </section>
       </main>

@@ -34,7 +34,7 @@ export default function App() {
         {/* TODO: changer route */}
         <Route path='/details' element={<BookDetails />} />
         <Route path='/results' element={<SearchResult />} />
-        <Route path='/list' element={<List />} />
+        <Route path='/list/:listId' element={<List />} />
       </Routes>
       <Footer />
     </div>
