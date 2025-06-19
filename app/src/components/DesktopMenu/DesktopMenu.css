@@ -1,0 +1,12 @@
+.user-menu-icon {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+
+  .user-menu-icon {
+    display: block;
+    width: 6.25rem;
+    cursor: pointer;
+  }
+}

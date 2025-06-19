@@ -1,16 +1,30 @@
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 // Context
 import { useAuth } from '../../context/UserContext';
 // Stylesheets
 import './Header.css';
+// Components
 import MobileMenu from '../MobileMenu/MobileMenu';
+import DesktopMenu from '../DesktopMenu/DesktopMenu';
 
 export default function Header() {
-  const [inputValue, setInputValue] = useState<string>('');
   const navigate = useNavigate();
-
   const { user } = useAuth();
+
+  const [inputValue, setInputValue] = useState<string>('');
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  function toggleMenu() {
+    setIsMenuOpen(!isMenuOpen);
+    console.log('clicked : ' + isMenuOpen);
+  }
+
+  function logOutUser() {
+    localStorage.removeItem('token');
+    window.location.href = '/';
+    toggleMenu();
+  }
 
   function handleLogoClick() {
     navigate('/');
@@ -43,8 +57,7 @@ export default function Header() {
           alt='logo'
           onClick={handleLogoClick}
         />
-        {/* TODO: mobile menu */}
-        <MobileMenu />
+        <MobileMenu toggleMenu={toggleMenu} />
 
         {/* desktop version */}
         <div className='header-nav-desktop'>
@@ -63,11 +76,7 @@ export default function Header() {
             />
           </div>
           {user ? (
-            <img
-              className='user-menu-icon'
-              src='src/assets/icons/user_icon.svg'
-              alt=''
-            />
+            <DesktopMenu toggleMenu={toggleMenu} />
           ) : (
             <>
               <button className='nav-button' onClick={handleLoginButton}>
@@ -79,6 +88,87 @@ export default function Header() {
             </>
           )}
         </div>
+
+        {/* Nav menu */}
+        <nav className={`mobile-menu-nav ${isMenuOpen ? 'active' : ''}`}>
+          <div className='nav-pseudo-container'>
+            {user ? <p className='menu-user-pseudo'>{user.pseudo}</p> : ''}
+
+            <img
+              className='close-icon'
+              onClick={toggleMenu}
+              src='src/assets/icons/red-x.svg'
+              alt=''
+            />
+          </div>
+          <ul className='nav-list-container'>
+            <li className='nav-link'>
+              <Link
+                className='mobile-nav-link'
+                onClick={toggleMenu}
+                to={{ pathname: '/' }}
+              >
+                Accueil
+              </Link>
+            </li>
+
+            {user ? (
+              <li className='nav-link'>
+                <Link
+                  className='mobile-nav-link'
+                  onClick={toggleMenu}
+                  to={{ pathname: '/library' }}
+                >
+                  Ma bibliothèque
+                </Link>
+              </li>
+            ) : (
+              <li className='nav-link'>
+                <Link
+                  className='mobile-nav-link'
+                  onClick={toggleMenu}
+                  to={{ pathname: '/login' }}
+                >
+                  Se connecter
+                </Link>
+              </li>
+            )}
+
+            {user && (
+              <li className='nav-link'>
+                <Link
+                  className='mobile-nav-link'
+                  onClick={toggleMenu}
+                  to={{ pathname: '/profile' }}
+                >
+                  Mes informations
+                </Link>
+              </li>
+            )}
+
+            {user ? (
+              <li className='nav-link'>
+                <Link
+                  className='mobile-nav-link'
+                  onClick={logOutUser}
+                  to={{ pathname: '/' }}
+                >
+                  Se déconnecter
+                </Link>
+              </li>
+            ) : (
+              <li className='nav-link'>
+                <Link
+                  className='mobile-nav-link'
+                  onClick={toggleMenu}
+                  to={{ pathname: '/register' }}
+                >
+                  S'inscrire
+                </Link>
+              </li>
+            )}
+          </ul>
+        </nav>
       </div>
     </header>
   );
