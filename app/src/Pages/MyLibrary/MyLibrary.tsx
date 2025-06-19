@@ -16,7 +16,10 @@ export default function MyLibrary() {
       <main className='main-container-library'>
         <DeskYellowBar />
         <section className='main-title'>
-          <SearchBar placeholder='Rechercher une liste' />
+          <SearchBar
+            placeholder='Rechercher une liste'
+            additionalClassName='lists'
+          />
           <h1>Bienvenue "Prénom" dans votre bibliothèque</h1>
           <button type='submit' className='create-list-btn'>
             Créer une liste
@@ -33,50 +36,71 @@ export default function MyLibrary() {
         <section>
           <ul className='my-lists-container'>
             {/* TODO: boucle afficher toutes les listes */}
-            <li className='my-list'>
+            <li className='list-container'>
+              <div className='green-library'></div>
+              <div className='green2'></div>
               <h2 className='list-title-mobile'>Nom de la liste</h2>
-              <span className='desk-list-title'>Nom de la liste</span>
-              <ul className='books-in-list'>
-                {/* TODO: boucle pour afficher tous les livres */}
-                <li>
-                  <img
-                    className='book-cover'
-                    src='src/assets/book_covers/a_apollo.jpg'
-                    alt=''
-                  />
-                </li>
-                <li>
-                  <img
-                    className='book-cover'
-                    src='src/assets/book_covers/a_apollo.jpg'
-                    alt=''
-                  />
-                </li>
-              </ul>
-              {/* decoration bar */}
-              {/* <div className='green2'></div> */}
+              <div className='my-list'>
+                <span className='desk-list-title'>Nom de la liste</span>
+                <ul className='books-in-list'>
+                  {/* TODO: boucle pour afficher tous les livres */}
+
+                  <li>
+                    <img
+                      className='book-cover'
+                      src='src/assets/book_covers/a_apollo.jpg'
+                      alt=''
+                    />
+                  </li>
+                  <li>
+                    <img
+                      className='book-cover'
+                      src='src/assets/book_covers/a_apollo.jpg'
+                      alt=''
+                    />
+                  </li>
+                  <li>
+                    <img
+                      className='book-cover'
+                      src='src/assets/book_covers/a_apollo.jpg'
+                      alt=''
+                    />
+                  </li>
+                </ul>
+              </div>
             </li>
-            <li className='my-list'>
+            <li className='list-container'>
+              <div className='green-library'></div>
+              <div className='green2'></div>
               <h2 className='list-title-mobile'>Nom de la liste</h2>
-              <span className='desk-list-title'>Nom de la liste</span>
-              <ul className='books-in-list'>
-                <li>
-                  <img
-                    className='book-cover'
-                    src='src/assets/book_covers/a_apollo.jpg'
-                    alt=''
-                  />
-                </li>
-                <li>
-                  <img
-                    className='book-cover'
-                    src='src/assets/book_covers/a_apollo.jpg'
-                    alt=''
-                  />
-                </li>
-              </ul>
-              {/* decoration bar */}
-              {/* <div className='green2'></div> */}
+              <div className='my-list'>
+                <span className='desk-list-title'>Nom de la liste</span>
+                <ul className='books-in-list'>
+                  {/* TODO: boucle pour afficher tous les livres */}
+
+                  <li>
+                    <img
+                      className='book-cover'
+                      src='src/assets/book_covers/a_apollo.jpg'
+                      alt=''
+                    />
+                  </li>
+                  <li>
+                    <img
+                      className='book-cover'
+                      src='src/assets/book_covers/a_apollo.jpg'
+                      alt=''
+                    />
+                  </li>
+                  <li>
+                    <img
+                      className='book-cover'
+                      src='src/assets/book_covers/a_apollo.jpg'
+                      alt=''
+                    />
+                  </li>
+                </ul>
+              </div>
             </li>
           </ul>
         </section>
