@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 // Components
 import DeskYellowBar from '../../../components/DeskYellowBar/DeskYellowBar';
 import SearchBar from '../../../components/SearchBar/SearchBar';
@@ -5,12 +7,29 @@ import SearchBar from '../../../components/SearchBar/SearchBar';
 import './Presentation.css';
 
 export default function Presentation() {
+  const navigate = useNavigate();
+  const [inputValue, setInputValue] = useState<string>('');
+
+  function handleInputValue(e: React.ChangeEvent<HTMLInputElement>) {
+    setInputValue(e.target.value);
+  }
+
+  function handleSearchTerm() {
+    if (inputValue.trim()) {
+      navigate(`/results?searchTerm=${encodeURIComponent(inputValue.trim())}`);
+    }
+  }
   return (
     <>
       {/* presentation section avec background image*/}
       <section className='presentation-section'>
         <DeskYellowBar />
-        <SearchBar />
+        <SearchBar
+          placeholder='Rechercher un livre'
+          additionalClassName='homepage'
+          onChange={handleInputValue}
+          onClick={handleSearchTerm}
+        />
         {/* presentation section avec background blanc transparent*/}
         <div className='presentation-container'>
           {/* presentation image */}

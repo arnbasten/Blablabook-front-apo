@@ -9,7 +9,7 @@
   --light-gray-bg-color: #F6F6F6;
 }
 
-.main-container {
+.main-container-register {
  display: flex;
  flex-direction: row;
  justify-content: center;
@@ -45,7 +45,7 @@
 
 @media (min-width: 1024px) {
 
-  .main-container {
+  .main-container-register {
     justify-content: flex-start;
   }
 

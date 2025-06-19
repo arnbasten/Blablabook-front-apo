@@ -1,3 +1,6 @@
+// Stylesheets
+import './Button.css';
+
 type ButtonProps = {
   type?: 'button' | 'submit' | 'reset';
   additionalClassName?: string;

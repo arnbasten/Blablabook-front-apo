@@ -61,13 +61,16 @@ footer {
 
 /* responsive: 1024px */
 @media (min-width: 1024px) {
-     footer .red {
-      display: block;
-      right: 0;
-      height: 16px;
-      width: 400px;
-      transform: translateY(-50%);
-      border-radius: 4px 0 0 4px;
+     footer {
+      .red {
+        display: block;
+        right: 0;
+        height: 16px;
+        width: 400px;
+        transform: translateY(-50%);
+        border-radius: 4px 0 0 4px;
+      }
+     
   }
 
   .footer-logo {

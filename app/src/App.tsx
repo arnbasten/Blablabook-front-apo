@@ -11,6 +11,7 @@ import BookDetails from './Pages/BookDetails/BookDetails';
 import Login from './Pages/LoginPage/LoginPage';
 import SearchResult from './Pages/SearchResults/SearchResults';
 import MyLibrary from './Pages/MyLibrary/MyLibrary';
+import List from './Pages/List/List';
 // Stylesheets
 import './App.css';
 
@@ -34,8 +35,8 @@ export default function App() {
         {/* TODO: changer route */}
         <Route path='/details' element={<BookDetails />} />
         <Route path='/results' element={<SearchResult />} />
-
         <Route path='/library' element={<MyLibrary />} />
+        <Route path='/list/:listId' element={<List />} />
       </Routes>
       <Footer />
     </div>
