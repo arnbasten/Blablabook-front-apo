@@ -1,8 +1,10 @@
 import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+// Context
 import { useAuth } from '../../context/UserContext';
 // Stylesheets
 import './Header.css';
-import { useState } from 'react';
+import MobileMenu from '../MobileMenu/MobileMenu';
 
 export default function Header() {
   const [inputValue, setInputValue] = useState<string>('');
@@ -41,11 +43,9 @@ export default function Header() {
           alt='logo'
           onClick={handleLogoClick}
         />
-        <img
-          className='header-menu'
-          src='src/assets/menu_logo.svg'
-          alt='menu'
-        />
+        {/* TODO: mobile menu */}
+        <MobileMenu />
+
         {/* desktop version */}
         <div className='header-nav-desktop'>
           <div className='search-bar-container'>
