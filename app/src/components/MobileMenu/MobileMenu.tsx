@@ -1,7 +1,17 @@
+// Stylesheets
 import './MobileMenu.css';
 
-export default function MobileMenu() {
+type MobileMenuProps = {
+  toggleMenu: () => void;
+};
+
+export default function MobileMenu({ toggleMenu }: MobileMenuProps) {
   return (
-    <img className='header-menu' src='src/assets/menu_logo.svg' alt='menu' />
+    <img
+      className='header-mobile-menu'
+      onClick={toggleMenu}
+      src='src/assets/menu_logo.svg'
+      alt='menu'
+    />
   );
 }
