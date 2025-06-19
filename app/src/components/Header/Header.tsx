@@ -37,7 +37,7 @@ export default function Header() {
       <div className='header-nav'>
         <img
           className='header-logo'
-          src='src/assets/BlaBlaBook_logo1.svg'
+          src='public/images/BlaBlaBook_logo1.svg'
           alt='logo'
           onClick={handleLogoClick}
         />
@@ -63,7 +63,11 @@ export default function Header() {
             />
           </div>
           {user ? (
-            <div>Hello {user.firstname}</div>
+            <img
+              className='user-menu-icon'
+              src='src/assets/icons/user_icon.svg'
+              alt=''
+            />
           ) : (
             <>
               <button className='nav-button' onClick={handleLoginButton}>

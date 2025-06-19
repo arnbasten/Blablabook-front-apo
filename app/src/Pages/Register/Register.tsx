@@ -11,7 +11,7 @@ export default function Register() {
     <>
       {/* decoration */}
       <Bars />
-      <main className='main-container'>
+      <main className='main-container-register'>
         {/* Background image left block */}
         <div className='left-container'>
           <DeskYellowBar />

@@ -1,6 +1,6 @@
+import * as api from '../../services/api';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import * as api from '../../services/api';
 // Components
 import Bars from '../../components/BarsMobile/Bars';
 import Button from '../../components/Button/Button';
@@ -9,6 +9,7 @@ import SearchBar from '../../components/SearchBar/SearchBar';
 import BookCard from '../Homepage/BookCard/BookCard';
 // Stylesheets
 import './List.css';
+// Types
 import type { Book } from '../../@types/books';
 
 export default function List() {

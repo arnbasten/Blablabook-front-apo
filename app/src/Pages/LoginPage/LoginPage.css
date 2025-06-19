@@ -59,7 +59,7 @@ input {
   .bar.red, .bar.green {
     display: none;
   }
-  .main-container {
+  .main-container-login {
     display: flex;
     flex-direction: row;
     justify-content: flex-start;

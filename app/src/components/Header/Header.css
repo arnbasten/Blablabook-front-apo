@@ -36,6 +36,10 @@
   cursor: pointer;
 }
 
+.user-menu-icon {
+  display: none;
+}
+
 /* responsive: 1024px */
 @media (min-width: 1024px) {
   .header-nav {
@@ -50,6 +54,12 @@
   .header-menu {
     position: absolute;
     visibility: hidden;
+  }
+
+  .user-menu-icon {
+    display: block;
+    width: 6.25rem;
+    cursor: pointer;
   }
 
   .header-nav-desktop {

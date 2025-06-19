@@ -10,7 +10,7 @@ export default function Footer() {
   return (
     <footer>
       {/* decoration */}
-      <div className='bar red'></div>
+      <div className='red'></div>
       <div className='footer-container'>
         <img
           className='footer-logo'
