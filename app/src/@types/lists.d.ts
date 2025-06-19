@@ -1,4 +1,4 @@
-export type UserList = {
+export type IUserList = {
   id: number;
   name: string
 }

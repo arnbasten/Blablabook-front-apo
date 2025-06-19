@@ -8,69 +8,133 @@
   --beige-bg-color: #E6E1DD;
   --light-gray-bg-color: #F6F6F6;
 }
-.search-bar-container {
-  position: absolute;
-  transform: translateY(500%);
-}
-.main-container {
-  display: flex;
-  flex-direction: column;
-  margin: 3rem 0 5rem;
 
-}
+@media (min-width: 393px) {
+  .search-bar-container {
+    position: absolute;
+    transform: translateY(500%);
+  }
+  .main-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 3rem 0 5rem;
 
-h1{
-  text-align: center;
-  font-size: 12px;
-  font-family: var(--title-font2);
-  padding: 4rem 3rem;
-}
+  }
+  .main-title {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
 
-ul {
-  list-style: none;
-}
-.my-lists-container {
-  /*width: 100%; */
-  display: flex;
-  flex-direction: column;
-  margin: 0.5rem 0;
-  padding: 0;
-}
-  
-.my-list {
+  h1{
+    text-align: center;
+    font-size: 18px;
+    font-family: var(--title-font2);
+    padding: 4rem 3rem;
+  }
+
+  .create-list-btn {
+    visibility: hidden;
+  }
+
+  ul {
+    list-style: none;
+  }
+  .my-lists-container {
+    /*width: 100%; */
+    display: flex;
+    flex-direction: column;
+    margin: 0.5rem 0;
+    padding: 0;
+  }
+
+  .my-list {
     display: flex;
     flex-direction: row;
     background-color: var(--beige-bg-color);
     margin-bottom: 3rem;
-    height: 120px;
+    height: 160px;
     align-content: space-between;
+  }
+
+  .list-title-mobile {
+    background-color: var(--green-color);
+    color: white;
+    font-family: var(--title-font1);
+    font-weight: bold;
+    font-size: 8px;
+    border-radius: 4px;
+    margin-left: 1.5rem;
+    padding: 0.1rem 5rem 0.1rem 1rem;
+    position: absolute;
+    transform: translateY(-50%);
+    
+  }
+
+  .desk-list-title {
+    visibility: hidden;
+  }
+  .books-in-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 2rem;
+  }
+
+  .book-cover {
+    width: 70px;
+    height: 110px;
+    border-radius: 0 8px 8px 0;
+    justify-content: center;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.3);
+  }
 }
 
-.list-title {
-  background-color: var(--green-color);
-  color: white;
-  font-family: var(--title-font1);
-  font-weight: bold;
-  font-size: 8px;
-  border-radius: 4px;
-  margin-left: 1.5rem;
-  padding: 0.1rem 5rem 0.1rem 1rem;
-  position: absolute;
-  transform: translateY(-50%);
+/* responsive: 1024px */
+@media (min-width: 1024px) {
+
+  h1 {
+    font-size: 16px;
+  }
+  .create-list-btn {
+    visibility: visible;
+    height: 30px;
+    width: 120px;
+    border: none;
+    background-color: var(--brick-color);
+    color: white;
+    font-family: var(--title-font1);
+    font-weight: 600;
+    font-size: 13px;
+    border-radius: 5px;
+    margin: 0.3rem;
+    cursor: pointer;
+  }
+
+  .main-title {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 3rem 2rem;
+}
+  .desk_yellow {
+    position: absolute;
+    transform: translateY(500%);
+  }
   
-}
-.books-in-list {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-}
+  .list-title-mobile {
+    display: none;
+  }
+  .desk-list-title {
+    visibility: visible;
+    color: black;
+    font-family: var(--title-font1);
+    font-weight: bold;
+    font-size: 8px;
+    height: 15px;
+    justify-content: center;
 
-.book-cover {
-  width: 70px;
-  height: 100px;
-  padding: 0.5rem;
-  border-radius: 12px;
-  justify-content: center;
+  }
 }
-
