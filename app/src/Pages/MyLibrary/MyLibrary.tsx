@@ -22,6 +22,7 @@ export default function MyLibrary() {
       try {
         const data = await api.getUserLists();
         setLists(data);
+        setFilteredLists(data);
         console.log(data);
       } catch (error) {
         console.error(error);
@@ -31,16 +32,22 @@ export default function MyLibrary() {
   }, []);
 
   function handleListSearch(e: React.ChangeEvent<HTMLInputElement>) {
-    setSearchResult(e.target.value);
-    console.log(e.target.value);
+    const value = e.target.value;
+    setSearchResult(value);
+    console.log(value);
   }
 
   // Fonction pour filtrer le tableau Lists avec le résultat de la recherche
   function getFilteredLists() {
-    const result = lists.filter((list) =>
-      list.name.toLocaleLowerCase().includes(searchResult.toLocaleLowerCase())
-    );
-    console.log(result);
+    if (searchResult.trim() === '') {
+      setFilteredLists(lists);
+    } else {
+      const result = lists.filter((list) =>
+        list.name.toLowerCase().includes(searchResult.toLowerCase())
+      );
+      console.log(result);
+      setFilteredLists(result);
+    }
   }
 
   return (
@@ -73,7 +80,7 @@ export default function MyLibrary() {
         {/* my lists section */}
         <section>
           <ul className='my-lists-container'>
-            {lists.map((list) => (
+            {filteredLists.map((list) => (
               <li key={list.id} className='list-container'>
                 <div className='green-library'></div>
                 <div className='green2'></div>
