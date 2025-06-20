@@ -11,16 +11,20 @@ import BookCard from '../Homepage/BookCard/BookCard';
 import './List.css';
 // Types
 import type { Book } from '../../@types/books';
+import type { IUserList } from '../../@types/lists';
 
 export default function List() {
   const { listId } = useParams();
 
   const [userBooksList, setUserBooksList] = useState<Book[]>([]);
+  const [list, setList] = useState<IUserList>();
 
   useEffect(() => {
     async function fetchBooks() {
       try {
         const data = await api.getUserList(listId);
+        console.log(data);
+        setList(data);
         setUserBooksList(data.books);
         console.log(data.books);
       } catch (error) {
@@ -37,7 +41,7 @@ export default function List() {
       <main className='main-container-list'>
         <DeskYellowBar />
         <div className='search-container-list'>
-          <h1 className='list-title'>Nom de la liste</h1>
+          <h1 className='list-title'>{list?.name}</h1>
           <SearchBar
             placeholder='Rechercher un livre dans ma liste'
             additionalClassName='list-search'
