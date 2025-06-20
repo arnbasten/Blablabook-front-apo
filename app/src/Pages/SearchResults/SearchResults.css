@@ -10,7 +10,7 @@
   --dark-green: #4d5442;
 }
 
-.main-container {
+.main-container-results {
   display: flex;
   flex-direction: column;
   align-items: center;

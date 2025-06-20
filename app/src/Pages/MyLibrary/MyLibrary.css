@@ -9,38 +9,53 @@
   --light-gray-bg-color: #F6F6F6;
 }
 
-@media (min-width: 393px) {
-  .search-bar-container {
-    position: absolute;
-    transform: translateY(500%);
-  }
-  .main-container {
-    height: 100vh;
+  .main-container-library {
+    /* height: 100vh; */
     display: flex;
     flex-direction: column;
-    margin: 3rem 0 5rem;
+    /* margin: 3rem 0 5rem; */
+    position: relative;
 
   }
   .main-title {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
+    margin-top: 2.5rem;
   }
 
   h1{
     text-align: center;
-    font-size: 18px;
+    font-size: 16px;
     font-family: var(--title-font2);
-    padding: 4rem 3rem;
+    /* padding: 4rem 3rem; */
+    margin: 3rem 0 0;
   }
 
   .create-list-btn {
-    visibility: hidden;
+    display: none;
+  }
+
+  .create-list-btn-mobile {
+    background-color: var(--light-gray-bg-color);
+    border: none;
+  }
+
+  .create-list-icon-mobile {
+    width: 55px;
   }
 
   ul {
     list-style: none;
+    padding: 0;
   }
+
+  .list-container {
+    height: 160px;
+    margin-bottom: 3rem;
+   
+  }
+
   .my-lists-container {
     /*width: 100%; */
     display: flex;
@@ -52,29 +67,32 @@
   .my-list {
     display: flex;
     flex-direction: row;
+    justify-content: center;
     background-color: var(--beige-bg-color);
-    margin-bottom: 3rem;
-    height: 160px;
+    
+    height: 100%;
     align-content: space-between;
   }
 
   .list-title-mobile {
     background-color: var(--green-color);
+    align-self: flex-start;
     color: white;
     font-family: var(--title-font1);
     font-weight: bold;
-    font-size: 8px;
+    font-size: 10px;
     border-radius: 4px;
     margin-left: 1.5rem;
     padding: 0.1rem 5rem 0.1rem 1rem;
     position: absolute;
     transform: translateY(-50%);
-    
+        
   }
 
   .desk-list-title {
-    visibility: hidden;
+    display: none;
   }
+
   .books-in-list {
     display: flex;
     flex-wrap: wrap;
@@ -83,22 +101,32 @@
   }
 
   .book-cover {
-    width: 70px;
-    height: 110px;
+    width: 80px;
+    height: 116px;
     border-radius: 0 8px 8px 0;
     justify-content: center;
     box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.3);
   }
-}
+
 
 /* responsive: 1024px */
 @media (min-width: 1024px) {
 
-  h1 {
-    font-size: 16px;
+  .search-bar-container.lists {
+    display: none;
   }
+
+  h1 {
+    font-size: 22px;
+    margin: 0;
+  }
+
+  .create-list-btn-mobile {
+    display: none;
+  }
+
   .create-list-btn {
-    visibility: visible;
+    display: block;
     height: 30px;
     width: 120px;
     border: none;
@@ -117,24 +145,63 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    padding: 0 3rem 2rem;
-}
-  .desk_yellow {
-    position: absolute;
-    transform: translateY(500%);
+    padding: 3rem 3rem 6rem;
   }
   
+  .list-container {
+    position: relative;
+    margin-bottom: 7rem;
+    height: 340px;
+  }
+
+  .my-list {
+    justify-content: space-around;
+    height: 100%;
+  }
+
   .list-title-mobile {
     display: none;
+
   }
   .desk-list-title {
-    visibility: visible;
+    position: absolute;
+    display: block;
     color: black;
     font-family: var(--title-font1);
     font-weight: bold;
-    font-size: 8px;
+    font-size: 16px;
     height: 15px;
     justify-content: center;
+    transform: translateY(-180%);
 
   }
+
+  .book-cover {
+    width: 150px;
+    height: 234px;
+    align-self: flex-start;
+  }
+
+  .green-library {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 10px;
+    width: 350px;
+    background-color: var(--green-color);
+    border-radius: 3px 0 0 3px;
+    transform: translateY(-50%);
+  }
+
+  .green2 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 10px;
+    width: 350px;
+    background-color: var(--green-color);
+    border-radius: 0 3px 3px 0;
+    transform: translateY(50%);
+  }
+
 }

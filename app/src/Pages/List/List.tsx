@@ -20,7 +20,7 @@ export default function List() {
   useEffect(() => {
     async function fetchBooks() {
       try {
-        const data = await api.getUserLists(listId);
+        const data = await api.getUserList(listId);
         setUserBooksList(data.books);
         console.log(data.books);
       } catch (error) {
