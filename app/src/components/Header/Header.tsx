@@ -17,7 +17,6 @@ export default function Header() {
 
   function toggleMenu() {
     setIsMenuOpen(!isMenuOpen);
-    console.log('clicked : ' + isMenuOpen);
   }
 
   function logOutUser() {

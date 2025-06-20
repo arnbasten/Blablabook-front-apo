@@ -42,6 +42,6 @@
 @media (min-width: 1024px) {
 
     .search-bar-container {
-        visibility: hidden;
+        display: none;
       }
 }

@@ -130,7 +130,7 @@
     width: 600px;
 
     .search-bar-container {
-      visibility: visible;
+      display: block;
       position: relative;
       transform: translateY(0);
       margin-right: 0.5rem;

@@ -1,4 +1,7 @@
+import type { Book } from "./books";
+
 export type IUserList = {
   id: number;
-  name: string
+  name: string;
+  books: Book[];
 }

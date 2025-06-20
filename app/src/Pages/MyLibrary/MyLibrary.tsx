@@ -1,14 +1,48 @@
+import * as api from '../../services/api';
+import { useEffect, useState } from 'react';
+import { useAuth } from '../../context/UserContext';
 // Components
 import Bars from '../../components/BarsMobile/Bars';
 import DeskYellowBar from '../../components/DeskYellowBar/DeskYellowBar';
 import SearchBar from '../../components/SearchBar/SearchBar';
-
 // Stylesheets
 import './MyLibrary.css';
-
 // Types
+import type { IUserList } from '../../@types/lists';
 
 export default function MyLibrary() {
+  const [lists, setLists] = useState<IUserList[]>([]);
+  const [searchResult, setSearchResult] = useState('');
+  const [filteredLists, setFilteredLists] = useState<IUserList[]>([]);
+
+  const { user } = useAuth();
+
+  useEffect(() => {
+    async function fetchLists() {
+      try {
+        const data = await api.getUserLists();
+        setLists(data);
+        console.log(data);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+    fetchLists();
+  }, []);
+
+  function handleListSearch(e: React.ChangeEvent<HTMLInputElement>) {
+    setSearchResult(e.target.value);
+    console.log(e.target.value);
+  }
+
+  // Fonction pour filtrer le tableau Lists avec le résultat de la recherche
+  function getFilteredLists() {
+    const result = lists.filter((list) =>
+      list.name.toLocaleLowerCase().includes(searchResult.toLocaleLowerCase())
+    );
+    console.log(result);
+  }
+
   return (
     <>
       {/* decoration */}
@@ -16,11 +50,15 @@ export default function MyLibrary() {
       <main className='main-container-library'>
         <DeskYellowBar />
         <section className='main-title'>
+          {/* {TODO: ajouter onChange, onClick} */}
           <SearchBar
+            onChange={handleListSearch}
+            onClick={getFilteredLists}
             placeholder='Rechercher une liste'
             additionalClassName='lists'
           />
-          <h1>Bienvenue "Prénom" dans votre bibliothèque</h1>
+          {/* TODO: dynamiser pseudo user */}
+          {user && <h1>Bienvenue {user.pseudo} dans votre bibliothèque</h1>}
           <button type='submit' className='create-list-btn'>
             Créer une liste
           </button>
@@ -35,73 +73,23 @@ export default function MyLibrary() {
         {/* my lists section */}
         <section>
           <ul className='my-lists-container'>
-            {/* TODO: boucle afficher toutes les listes */}
-            <li className='list-container'>
-              <div className='green-library'></div>
-              <div className='green2'></div>
-              <h2 className='list-title-mobile'>Nom de la liste</h2>
-              <div className='my-list'>
-                <span className='desk-list-title'>Nom de la liste</span>
-                <ul className='books-in-list'>
-                  {/* TODO: boucle pour afficher tous les livres */}
-
-                  <li>
-                    <img
-                      className='book-cover'
-                      src='src/assets/book_covers/a_apollo.jpg'
-                      alt=''
-                    />
-                  </li>
-                  <li>
-                    <img
-                      className='book-cover'
-                      src='src/assets/book_covers/a_apollo.jpg'
-                      alt=''
-                    />
-                  </li>
-                  <li>
-                    <img
-                      className='book-cover'
-                      src='src/assets/book_covers/a_apollo.jpg'
-                      alt=''
-                    />
-                  </li>
-                </ul>
-              </div>
-            </li>
-            <li className='list-container'>
-              <div className='green-library'></div>
-              <div className='green2'></div>
-              <h2 className='list-title-mobile'>Nom de la liste</h2>
-              <div className='my-list'>
-                <span className='desk-list-title'>Nom de la liste</span>
-                <ul className='books-in-list'>
-                  {/* TODO: boucle pour afficher tous les livres */}
-
-                  <li>
-                    <img
-                      className='book-cover'
-                      src='src/assets/book_covers/a_apollo.jpg'
-                      alt=''
-                    />
-                  </li>
-                  <li>
-                    <img
-                      className='book-cover'
-                      src='src/assets/book_covers/a_apollo.jpg'
-                      alt=''
-                    />
-                  </li>
-                  <li>
-                    <img
-                      className='book-cover'
-                      src='src/assets/book_covers/a_apollo.jpg'
-                      alt=''
-                    />
-                  </li>
-                </ul>
-              </div>
-            </li>
+            {lists.map((list) => (
+              <li key={list.id} className='list-container'>
+                <div className='green-library'></div>
+                <div className='green2'></div>
+                <h2 className='list-title-mobile'>{list.name}</h2>
+                <div className='my-list'>
+                  <span className='desk-list-title'>{list.name}</span>
+                  <ul className='books-in-list'>
+                    {list.books.map((book) => (
+                      <li key={book.id}>
+                        <img className='book-cover' src={book.picture} alt='' />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
           </ul>
         </section>
       </main>
