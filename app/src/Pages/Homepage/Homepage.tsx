@@ -6,7 +6,7 @@ import Bars from '../../components/BarsMobile/Bars';
 
 export default function Homepage() {
   return (
-    <main>
+    <main className='main-container-homepage'>
       <Presentation />
       {/* décoration */}
       <Bars />

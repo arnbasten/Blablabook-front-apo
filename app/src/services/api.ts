@@ -46,7 +46,16 @@ async function handleLogin(email: string, password: string) {
   return response.data;
 }
 
-async function getUserLists(listId: string) {
+async function getUserLists() {
+  const response = await axiosInstance.get(`/me/list`);
+
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+async function getUserList(listId: string) {
   console.log(listId);
   
   const response = await axiosInstance.get(`/me/list/${listId}`);
@@ -57,4 +66,17 @@ async function getUserLists(listId: string) {
   return response.data;
 }
 
-export { getBooks, handleRegister, handleLogin, getFilteredBooks, getUserLists };
+async function createUserList(data: string) {
+  const response = await axiosInstance.post('/me/list', {name: data}, 
+    { 
+      headers: {
+    'Content-Type': 'application/json'
+  }});
+
+   if (!response.status.toString().startsWith("2")) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+export { getBooks, handleRegister, handleLogin, getFilteredBooks, getUserLists, getUserList, createUserList };

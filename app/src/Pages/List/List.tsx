@@ -20,7 +20,7 @@ export default function List() {
   useEffect(() => {
     async function fetchBooks() {
       try {
-        const data = await api.getUserLists(listId);
+        const data = await api.getUserList(listId);
         setUserBooksList(data.books);
         console.log(data.books);
       } catch (error) {
@@ -34,13 +34,14 @@ export default function List() {
     <>
       {/* decoration */}
       <Bars />
-      <main className='main-container'>
+      <main className='main-container-list'>
         <DeskYellowBar />
-        <h1 className='list-title'>Nom de la liste</h1>
-        <div className='search-container'>
+        <div className='search-container-list'>
+          <h1 className='list-title'>Nom de la liste</h1>
           <SearchBar
             placeholder='Rechercher un livre dans ma liste'
             additionalClassName='list-search'
+            additionalIconClassName='list-search'
           />
           <Button type='button' additionalClassName='chose-lists-button'>
             Mes listes

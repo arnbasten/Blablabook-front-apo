@@ -51,7 +51,7 @@ export default function SearchResult() {
     <>
       {/* décoration */}
       <Bars />
-      <main className='main-container'>
+      <main className='main-container-results'>
         <DeskYellowBar />
         <h1 className='results-title'>Résultats de la recherche</h1>
         <SearchBar
