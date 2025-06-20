@@ -10,7 +10,6 @@
 }
 
   .main-container-library {
-    /* height: 100vh; */
     display: flex;
     flex-direction: column;
     /* margin: 3rem 0 5rem; */
@@ -27,7 +26,7 @@
 
   h1{
     text-align: center;
-    font-size: 16px;
+    font-size: 18px;
     font-family: var(--title-font2);
     /* padding: 4rem 3rem; */
     margin: 3rem 0 0;
@@ -44,6 +43,12 @@
 
   .create-list-icon-mobile {
     width: 55px;
+  }
+
+  .no-lists-message {
+    font-size: 14px;
+    text-align: center;
+    margin: 2rem 0;
   }
 
   ul {
@@ -155,6 +160,11 @@
     margin-bottom: 4rem;
   }
   
+  .no-lists-message {
+    font-size: 16px;
+    margin: 4rem 0;
+  }
+
   .list-container {
     position: relative;
     margin-bottom: 7rem;

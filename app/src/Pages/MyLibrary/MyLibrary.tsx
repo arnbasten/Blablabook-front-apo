@@ -1,18 +1,21 @@
 import * as api from '../../services/api';
 import React, { useEffect, useState } from 'react';
 import Modal from 'react-modal';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/UserContext';
 // Components
 import Bars from '../../components/BarsMobile/Bars';
 import DeskYellowBar from '../../components/DeskYellowBar/DeskYellowBar';
 import SearchBar from '../../components/SearchBar/SearchBar';
+import Button from '../../components/Button/Button';
 // Stylesheets
 import './MyLibrary.css';
 // Types
 import type { IUserList } from '../../@types/lists';
-import Button from '../../components/Button/Button';
 
 export default function MyLibrary() {
+  const navigate = useNavigate();
+
   const [lists, setLists] = useState<IUserList[]>([]);
   const [searchResult, setSearchResult] = useState('');
   const [filteredLists, setFilteredLists] = useState<IUserList[]>([]);
@@ -76,10 +79,12 @@ export default function MyLibrary() {
   }
 
   // Creation d'une liste
-  async function createList(formData) {
-    const name = formData.get('name');
+  async function createList(formData: FormData): Promise<void> {
+    const name = formData.get('name') as string;
     const data = name;
     console.log(data);
+    closeModal();
+    window.location.href = '/library';
 
     const create = await api.createUserList(data);
     console.log(create);
@@ -109,7 +114,7 @@ export default function MyLibrary() {
               alt=''
             />
           </button>
-          {/* MODAL Creer liste */}
+          {/* MODAL Créer liste */}
           <Modal
             isOpen={isModalOpen}
             onRequestClose={closeModal}
@@ -130,14 +135,21 @@ export default function MyLibrary() {
         <section>
           <ul className='my-lists-container'>
             {lists.length === 0 ? (
-              <h3>Vous n'avez pas encore créé des listes</h3>
+              <h3 className='no-lists-message'>
+                Vous n'avez pas encore créé des listes
+              </h3>
             ) : (
               filteredLists.map((list) => (
                 <li key={list.id} className='list-container'>
                   <div className='green-library'></div>
                   <div className='green2'></div>
                   <h2 className='list-title-mobile'>{list.name}</h2>
-                  <div className='my-list'>
+                  <div
+                    onClick={() => {
+                      navigate(`/list/${list.id}`);
+                    }}
+                    className='my-list'
+                  >
                     <span className='desk-list-title'>{list.name}</span>
                     <ul className='books-in-list'>
                       {list.books.map((book) => (

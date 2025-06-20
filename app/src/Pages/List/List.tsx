@@ -34,10 +34,10 @@ export default function List() {
     <>
       {/* decoration */}
       <Bars />
-      <main className='main-container'>
+      <main className='main-container-list'>
         <DeskYellowBar />
-        <h1 className='list-title'>Nom de la liste</h1>
-        <div className='search-container'>
+        <div className='search-container-list'>
+          <h1 className='list-title'>Nom de la liste</h1>
           <SearchBar
             placeholder='Rechercher un livre dans ma liste'
             additionalClassName='list-search'

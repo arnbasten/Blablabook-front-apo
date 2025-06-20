@@ -66,7 +66,7 @@ async function getUserList(listId: string) {
   return response.data;
 }
 
-async function createUserList(data: { name: string }) {
+async function createUserList(data: string) {
   const response = await axiosInstance.post('/me/list', {name: data}, 
     { 
       headers: {
