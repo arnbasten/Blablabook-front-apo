@@ -66,4 +66,17 @@ async function getUserList(listId: string) {
   return response.data;
 }
 
-export { getBooks, handleRegister, handleLogin, getFilteredBooks, getUserLists, getUserList };
+async function createUserList(data: { name: string }) {
+  const response = await axiosInstance.post('/me/list', {name: data}, 
+    { 
+      headers: {
+    'Content-Type': 'application/json'
+  }});
+
+   if (!response.status.toString().startsWith("2")) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+export { getBooks, handleRegister, handleLogin, getFilteredBooks, getUserLists, getUserList, createUserList };

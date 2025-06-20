@@ -75,6 +75,16 @@ export default function MyLibrary() {
     }
   }
 
+  // Creation d'une liste
+  async function createList(formData) {
+    const name = formData.get('name');
+    const data = name;
+    console.log(data);
+
+    const create = await api.createUserList(data);
+    console.log(create);
+  }
+
   return (
     <>
       {/* decoration */}
@@ -109,33 +119,41 @@ export default function MyLibrary() {
             <h2>Créer une liste</h2>
             <button onClick={closeModal}>close</button>
 
-            <form>
+            <form action={createList}>
               <label htmlFor='name'>Nom de la liste :</label>
               <input id='name' type='text' name='name' />
-              <button>Créer</button>
+              <Button type='submit'>Créer</Button>
             </form>
           </Modal>
         </section>
         {/* my lists section */}
         <section>
           <ul className='my-lists-container'>
-            {filteredLists.map((list) => (
-              <li key={list.id} className='list-container'>
-                <div className='green-library'></div>
-                <div className='green2'></div>
-                <h2 className='list-title-mobile'>{list.name}</h2>
-                <div className='my-list'>
-                  <span className='desk-list-title'>{list.name}</span>
-                  <ul className='books-in-list'>
-                    {list.books.map((book) => (
-                      <li key={book.id}>
-                        <img className='book-cover' src={book.picture} alt='' />
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            ))}
+            {lists.length === 0 ? (
+              <h3>Vous n'avez pas encore créé des listes</h3>
+            ) : (
+              filteredLists.map((list) => (
+                <li key={list.id} className='list-container'>
+                  <div className='green-library'></div>
+                  <div className='green2'></div>
+                  <h2 className='list-title-mobile'>{list.name}</h2>
+                  <div className='my-list'>
+                    <span className='desk-list-title'>{list.name}</span>
+                    <ul className='books-in-list'>
+                      {list.books.map((book) => (
+                        <li key={book.id}>
+                          <img
+                            className='book-cover'
+                            src={book.picture}
+                            alt=''
+                          />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              ))
+            )}
           </ul>
         </section>
       </main>
