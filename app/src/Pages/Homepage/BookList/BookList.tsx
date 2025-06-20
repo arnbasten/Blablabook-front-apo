@@ -1,4 +1,5 @@
 import * as api from '../../../services/api';
+import { useNavigate } from 'react-router-dom';
 // Components
 import { useEffect, useState } from 'react';
 import BookCard from '../BookCard/BookCard';
@@ -9,6 +10,7 @@ import type { Book } from '../../../@types/books';
 
 export default function BookList() {
   const [books, setBooks] = useState<Book[]>([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     async function fetchBooks() {
@@ -35,7 +37,12 @@ export default function BookList() {
           <ul>
             {books.map((book) => (
               <li key={book.id}>
-                <BookCard book={book} />
+                <BookCard
+                  onClick={() => {
+                    navigate(`/details/${book.id}`);
+                  }}
+                  book={book}
+                />
               </li>
             ))}
           </ul>

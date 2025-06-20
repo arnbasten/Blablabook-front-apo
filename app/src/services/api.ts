@@ -23,6 +23,17 @@ async function getFilteredBooks(searchTerm: string) {
   return response.data;
 }
 
+// GET details d'un livre
+async function getBookDetails(bookId: number) {
+  const response = await axiosInstance.get(`/books/${bookId}`)
+
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
+
 async function handleRegister(newUser) {
   console.log(newUser);
 
@@ -79,4 +90,4 @@ async function createUserList(data: string) {
   return response.data;
 }
 
-export { getBooks, handleRegister, handleLogin, getFilteredBooks, getUserLists, getUserList, createUserList };
+export { getBooks, handleRegister, handleLogin, getFilteredBooks, getUserLists, getUserList, createUserList, getBookDetails };
