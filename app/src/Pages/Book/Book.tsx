@@ -1,11 +1,35 @@
+import * as api from '../../services/api';
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 // Components
 import Bars from '../../components/BarsMobile/Bars';
 import DeskYellowBar from '../../components/DeskYellowBar/DeskYellowBar';
 import SearchBar from '../../components/SearchBar/SearchBar';
 // Stylesheets
 import './Book.css';
+// Types
+import type { Book } from '../../@types/books';
 
 export default function Book() {
+  const { bookId } = useParams();
+
+  const [book, setBook] = useState<Book>();
+
+  useEffect(() => {
+    async function fetchBookDetails() {
+      try {
+        const data = await api.getBookDetails(bookId as string);
+        console.log(data);
+
+        setBook(data);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    fetchBookDetails();
+  }, []);
+
   return (
     <>
       {/* decoration */}
@@ -13,19 +37,16 @@ export default function Book() {
       <main className='main-container'>
         <DeskYellowBar />
         <div>
-          <SearchBar />
+          <SearchBar placeholder='Rechercher un livre' />
           <section className='book-details-container'>
             <div className='book-cover'>
-              <img
-                src='https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1677027535i/7285601.jpg'
-                alt=''
-              />
+              <img src={book?.picture} alt='' />
             </div>
             <div className='book-info'>
-              <h1 className='book-title'>The Hunger Games</h1>
+              <h1 className='book-title'>{book?.title}</h1>
               <p className='book-author'>Suzanne Collins</p>
-              <p>Edition: Première édition</p>
-              <p>Année: 2008</p>
+              <p>Edition: {book?.edition}</p>
+              <p>Année: {book?.published_year}</p>
               <div className='rating'>
                 <p className='rating-number'></p>
               </div>
@@ -37,10 +58,7 @@ export default function Book() {
                 <button>À lire</button>
                 <button>Ajouter à une liste</button>
               </div>
-              <p className='book-description'>
-                Un roman dystopique où des adolescents doivent s’affronter dans
-                une arène télévisée.
-              </p>
+              <p className='book-description'>{book?.description}</p>
               <p className='book-genres'>Genres</p>
             </div>
           </section>

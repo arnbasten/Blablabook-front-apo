@@ -1,5 +1,3 @@
-import * as api from '../../../services/api';
-import { useEffect, useState } from 'react';
 // Types
 import type { Book } from '../../../@types/books';
 // Stylesheets
@@ -18,23 +16,6 @@ export default function BookCard(props: BookCardProps) {
     additionalTitleClassName = '',
     ...rest
   } = props;
-
-  // const [book, setBook] = useState([]);
-
-  // useEffect(() => {
-  //   async function fetchBookDetails() {
-  //     try {
-  //       const data = await api.getBookDetails(bookId);
-  //       console.log(data);
-
-  //       setBook(data);
-  //     } catch (error) {
-  //       console.error(error);
-  //     }
-  //   }
-
-  //   fetchBookDetails();
-  // }, []);
 
   return (
     <article

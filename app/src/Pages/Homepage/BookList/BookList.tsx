@@ -9,8 +9,8 @@ import './BookList.css';
 import type { Book } from '../../../@types/books';
 
 export default function BookList() {
-  const [books, setBooks] = useState<Book[]>([]);
   const navigate = useNavigate();
+  const [books, setBooks] = useState<Book[]>([]);
 
   useEffect(() => {
     async function fetchBooks() {

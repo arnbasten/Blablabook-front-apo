@@ -19,8 +19,7 @@
 }
 
 .header-nav-desktop {
-  position: absolute;
-  visibility: hidden;
+  display: none;
 }
 
 .header-logo {
@@ -124,7 +123,7 @@
   }
   
   .header-nav-desktop {
-    visibility: visible;
+    display: block;
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -133,7 +132,7 @@
     margin-right: 3rem;
     width: 600px;
 
-    .search-bar-container {
+    .nav-search-bar-container {
       display: block;
       position: relative;
       transform: translateY(0);

@@ -1,7 +1,7 @@
 // Components
 import Bars from '../../components/BarsMobile/Bars';
 // Stylesheets
-import './BookDetails.css';
+// import './BookDetails.css';
 
 export default function BookDetails() {
   return (
