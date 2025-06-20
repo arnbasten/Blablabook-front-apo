@@ -1,5 +1,6 @@
 import * as api from '../../services/api';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import Modal from 'react-modal';
 import { useAuth } from '../../context/UserContext';
 // Components
 import Bars from '../../components/BarsMobile/Bars';
@@ -9,13 +10,37 @@ import SearchBar from '../../components/SearchBar/SearchBar';
 import './MyLibrary.css';
 // Types
 import type { IUserList } from '../../@types/lists';
+import Button from '../../components/Button/Button';
 
 export default function MyLibrary() {
   const [lists, setLists] = useState<IUserList[]>([]);
   const [searchResult, setSearchResult] = useState('');
   const [filteredLists, setFilteredLists] = useState<IUserList[]>([]);
-
   const { user } = useAuth();
+  // Modal
+  const [isModalOpen, setIsModalOpen] = React.useState(false);
+
+  Modal.setAppElement('#root');
+
+  const customStyles = {
+    content: {
+      top: '50%',
+      left: '50%',
+      right: 'auto',
+      bottom: 'auto',
+      marginRight: '-50%',
+      transform: 'translate(-50%, -50%)',
+    },
+  };
+
+  // Todo: changer en mode toggle?
+  function openModal() {
+    setIsModalOpen(true);
+  }
+
+  function closeModal() {
+    setIsModalOpen(false);
+  }
 
   useEffect(() => {
     async function fetchLists() {
@@ -57,18 +82,16 @@ export default function MyLibrary() {
       <main className='main-container-library'>
         <DeskYellowBar />
         <section className='main-title'>
-          {/* {TODO: ajouter onChange, onClick} */}
           <SearchBar
             onChange={handleListSearch}
             onClick={getFilteredLists}
             placeholder='Rechercher une liste'
             additionalClassName='lists'
           />
-          {/* TODO: dynamiser pseudo user */}
           {user && <h1>Bienvenue {user.pseudo} dans votre bibliothèque</h1>}
-          <button type='submit' className='create-list-btn'>
+          <Button onClick={openModal} type='submit' className='create-list-btn'>
             Créer une liste
-          </button>
+          </Button>
           <button className='create-list-btn-mobile'>
             <img
               className='create-list-icon-mobile'
@@ -76,6 +99,22 @@ export default function MyLibrary() {
               alt=''
             />
           </button>
+          {/* MODAL Creer liste */}
+          <Modal
+            isOpen={isModalOpen}
+            onRequestClose={closeModal}
+            style={customStyles}
+            contentLabel='Example Modal'
+          >
+            <h2>Créer une liste</h2>
+            <button onClick={closeModal}>close</button>
+
+            <form>
+              <label htmlFor='name'>Nom de la liste :</label>
+              <input id='name' type='text' name='name' />
+              <button>Créer</button>
+            </form>
+          </Modal>
         </section>
         {/* my lists section */}
         <section>
