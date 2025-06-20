@@ -1,4 +1,4 @@
-main {
+.main-container-homepage {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -7,7 +7,7 @@ main {
 /* responsive: 1024px */
 @media (min-width: 1024px) {
 
-  main {
+  .main-container-homepage {
     .yellow, .red {
       visibility: hidden;
       position: absolute;

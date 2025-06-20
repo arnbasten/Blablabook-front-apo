@@ -1,10 +1,13 @@
 .search-bar-container {
-    position: relative;
-    /* top: 0;
-    transform: translateY(-50%); */
-    width: 100vw;
-    margin: 3rem 0;
-    
+  width: 100%;
+  position: relative;
+}
+
+.search-bar-container.homepage {
+    position: absolute;
+    top: 0;
+    transform: translateY(-50%);
+    width: 100%;
   }
   
   .search-bar {
@@ -39,6 +42,6 @@
 @media (min-width: 1024px) {
 
     .search-bar-container {
-        visibility: hidden;
+        display: none;
       }
 }
