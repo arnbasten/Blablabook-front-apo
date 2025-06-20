@@ -75,9 +75,9 @@
     flex-direction: row;
     justify-content: center;
     background-color: var(--beige-bg-color);
-    
     height: 100%;
     align-content: space-between;
+    cursor: pointer;
   }
 
   .list-title-mobile {

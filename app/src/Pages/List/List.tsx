@@ -41,6 +41,7 @@ export default function List() {
           <SearchBar
             placeholder='Rechercher un livre dans ma liste'
             additionalClassName='list-search'
+            additionalIconClassName='list-search'
           />
           <Button type='button' additionalClassName='chose-lists-button'>
             Mes listes
