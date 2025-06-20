@@ -1,4 +1,9 @@
 .search-bar-container {
+  width: 100%;
+  position: relative;
+}
+
+.search-bar-container.homepage {
     position: absolute;
     top: 0;
     transform: translateY(-50%);

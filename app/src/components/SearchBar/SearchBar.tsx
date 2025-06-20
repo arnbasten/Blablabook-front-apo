@@ -1,18 +1,25 @@
 import './SearchBar.css';
 
-export default function SearchBar() {
-    return (
-        <div className='search-bar-container'>
-          <input
-            className='search-bar'
-            type='text'
-            placeholder='Rechercher un livre'
-          />
-          <img
-            className='search-icon'
-            src='src/assets/icons/search_24dp_EDCA8E_FILL0_wght400_GRAD0_opsz24-2.svg'
-            alt=''
-          />
-        </div>
-    )
+type SearchBarProps = {
+  additionalClassName?: string;
+} & React.ComponentPropsWithRef<'input'>;
+
+export default function SearchBar(props: SearchBarProps) {
+  const { additionalClassName = '', ...rest } = props;
+
+  return (
+    <div className={`search-bar-container ${additionalClassName}`}>
+      <input
+        className={`search-bar ${additionalClassName}`}
+        type='text'
+        {...rest}
+      />
+      <img
+        className={`search-icon ${additionalClassName}`}
+        src='src/assets/icons/search_24dp_EDCA8E_FILL0_wght400_GRAD0_opsz24-2.svg'
+        alt=''
+        {...rest}
+      />
+    </div>
+  );
 }

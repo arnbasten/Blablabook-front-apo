@@ -35,7 +35,7 @@ export default function Login() {
   return (
     <>
       <Bars />
-      <main className='main-container'>
+      <main className='main-container-login'>
         {/* decoration */}
         <div className='img-container'>
           <DeskYellowBar />
