@@ -64,6 +64,9 @@ export default function SearchResult() {
             {filteredBooks.map((book) => (
               <li key={book.id}>
                 <BookCard
+                  onClick={() => {
+                    navigate(`/details/${book.id}`);
+                  }}
                   book={book}
                   additionalTitleClassName='researched-book-title'
                   additionalContainerClassName='researched-book-card'
