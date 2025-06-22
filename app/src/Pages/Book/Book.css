@@ -207,7 +207,11 @@ main {
      }
   }
 
-
+.review-card {
+  p {
+    margin: 1rem;
+  }
+}
   }
 
 
