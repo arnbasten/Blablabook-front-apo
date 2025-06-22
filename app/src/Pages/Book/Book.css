@@ -15,6 +15,10 @@ main {
   position: relative;
 }
 
+.search-bar-container {
+    margin-top: 2rem;
+}
+
 .book-details-container {
     display: flex;
     flex-direction: column;
@@ -22,13 +26,12 @@ main {
     align-items: center;
     position: relative;
 
-    .book-cover {
-      width: 40%;
-    
-      img {
-        border-radius: 10px;
-        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.3);
-      }
+   
+    .cover {
+      border-radius: 10px;
+      box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.3);
+      margin-top: 2rem;
+      width: 50%;
     }
 
     .book-info {
@@ -49,6 +52,16 @@ main {
       margin: 0 2rem 0.2rem;
     }
 
+    .full-star-icon, .half-star-icon, .empty-star-icon {
+      box-shadow: none;
+      width: 42px;
+      margin-top: 0;
+    }
+
+    .empty-star-icon {
+      width: 36px;
+    }
+
     .review-quantity {
       font-family: var(--title-font1);
       color: black;
@@ -62,6 +75,24 @@ main {
 
     .book-genres {
       align-self: self-start;
+    }
+
+    .rating {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .rating-icons-container {
+      display: flex;
+      align-items: center;
+      margin: 0.5rem 0;
+    }
+
+    .rating-number {
+      margin: 0 0 0 0.5rem;
+      font-size: 26px;
+
     }
 
 .button-container{
@@ -85,7 +116,7 @@ main {
 }
 
 .reviews-container {
-  margin: 2rem 2rem 4rem;
+  margin: 2rem 2rem 6rem;
 
   .reviews-title {
     
@@ -125,19 +156,33 @@ main {
     flex-direction: row;
     justify-content: flex-start;
     
+    .rating {
+      flex-direction: row;
+      align-items: flex-end;
+
+      .review-quantity {
+        margin-left: 1rem;
+        margin-bottom: 1rem;
+        align-self: flex-end;
+      }
+      .rating-number {
+        align-self: flex-end;
+      }
+    }
 
     .book-cover {
        /* margin: 3rem 5rem; */
        width: 30%;
        margin-left: 5rem;
      
-       img {
-        align-self: flex-end;
-         border-radius: 10px;
-         width: 80%;
-       }
-     }
-  
+      }
+      
+      .cover {
+       align-self: flex-end;
+        border-radius: 10px;
+        width: 30%;
+        margin: 3rem 2rem 3rem 5rem;
+      }
      .book-info {
        margin: 3rem 0;
        align-items: baseline;
@@ -161,6 +206,7 @@ main {
       margin-bottom: 2rem;
      }
   }
+
 
   }
 

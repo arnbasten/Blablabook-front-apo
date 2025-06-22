@@ -39,20 +39,48 @@ export default function Book() {
         <div>
           <SearchBar placeholder='Rechercher un livre' />
           <section className='book-details-container'>
-            <div className='book-cover'>
-              <img src={book?.picture} alt='' />
-            </div>
+            <img className='cover' src={book?.picture} alt='' />
+            {/* <div className='book-cover'></div> */}
             <div className='book-info'>
               <h1 className='book-title'>{book?.title}</h1>
               <p className='book-author'>Suzanne Collins</p>
               <p>Edition: {book?.edition}</p>
               <p>Année: {book?.published_year}</p>
               <div className='rating'>
-                <p className='rating-number'></p>
+                <div className='rating-icons-container'>
+                  <img
+                    className='full-star-icon'
+                    src='/src/assets/icons/star.svg'
+                    alt=''
+                  />
+                  <img
+                    className='full-star-icon'
+                    src='/src/assets/icons/star.svg'
+                    alt=''
+                  />
+                  <img
+                    className='full-star-icon'
+                    src='/src/assets/icons/star.svg'
+                    alt=''
+                  />
+                  <img
+                    className='half-star-icon'
+                    src='/src/assets/icons/half_star.svg'
+                    alt=''
+                  />
+
+                  <img
+                    className='empty-star-icon'
+                    src='/src/assets/icons/empty_star.svg'
+                    alt=''
+                  />
+                  <p className='rating-number'>3.6</p>
+                </div>
+                <a href='' className='review-quantity'>
+                  2 avis
+                </a>
               </div>
-              <a href='' className='review-quantity'>
-                2 avis
-              </a>
+              {/* <div className='rating-container'></div> */}
               <div className='button-container'>
                 <button>Laisser un avis</button>
                 <button>À lire</button>

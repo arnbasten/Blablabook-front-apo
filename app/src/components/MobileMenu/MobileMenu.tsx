@@ -10,7 +10,7 @@ export default function MobileMenu({ toggleMenu }: MobileMenuProps) {
     <img
       className='header-mobile-menu'
       onClick={toggleMenu}
-      src='src/assets/menu_logo.svg'
+      src='/src/assets/menu_logo.svg'
       alt='menu'
     />
   );

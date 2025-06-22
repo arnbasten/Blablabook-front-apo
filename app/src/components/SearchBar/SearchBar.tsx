@@ -21,7 +21,7 @@ export default function SearchBar(props: SearchBarProps) {
       />
       <img
         className={`search-icon ${additionalIconClassName}`}
-        src='src/assets/icons/search_24dp_EDCA8E_FILL0_wght400_GRAD0_opsz24-2.svg'
+        src='/src/assets/icons/search_24dp_EDCA8E_FILL0_wght400_GRAD0_opsz24-2.svg'
         alt=''
         {...rest}
       />
