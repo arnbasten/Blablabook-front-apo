@@ -14,7 +14,7 @@ export default function Footer() {
       <div className='footer-container'>
         <img
           className='footer-logo'
-          src='src/assets/BlaBlaBook_Logo2.svg'
+          src='/src/assets/BlaBlaBook_Logo2.svg'
           alt=''
           onClick={handleLogoClick}
         />

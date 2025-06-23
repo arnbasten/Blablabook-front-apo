@@ -52,7 +52,7 @@ export default function Header() {
       <div className='header-nav'>
         <img
           className='header-logo'
-          src='public/images/BlaBlaBook_logo1.svg'
+          src='/public/images/BlaBlaBook_logo1.svg'
           alt='logo'
           onClick={handleLogoClick}
         />
@@ -60,7 +60,7 @@ export default function Header() {
 
         {/* desktop version */}
         <div className='header-nav-desktop'>
-          <div className='search-bar-container'>
+          <div className='nav-search-bar-container'>
             <input
               className='search-bar'
               type='text'
@@ -69,7 +69,7 @@ export default function Header() {
             />
             <img
               className='search-icon'
-              src='src/assets/icons/search_24dp_CE6852_FILL0_wght400_GRAD0_opsz24.svg'
+              src='/src/assets/icons/search_24dp_CE6852_FILL0_wght400_GRAD0_opsz24.svg'
               alt=''
               onClick={handleSearchTerm}
             />
@@ -96,7 +96,7 @@ export default function Header() {
             <img
               className='close-icon'
               onClick={toggleMenu}
-              src='src/assets/icons/red-x.svg'
+              src='/src/assets/icons/red-x.svg'
               alt=''
             />
           </div>

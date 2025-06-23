@@ -1,6 +1,6 @@
 import * as api from '../../services/api';
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 // Components
 import Bars from '../../components/BarsMobile/Bars';
 import Button from '../../components/Button/Button';
@@ -15,6 +15,7 @@ import type { IUserList } from '../../@types/lists';
 
 export default function List() {
   const { listId } = useParams();
+  const navigate = useNavigate();
 
   const [userBooksList, setUserBooksList] = useState<Book[]>([]);
   const [list, setList] = useState<IUserList>();
@@ -56,7 +57,12 @@ export default function List() {
           <ul>
             {userBooksList.map((book) => (
               <li key={book.id}>
-                <BookCard book={book} />
+                <BookCard
+                  onClick={() => {
+                    navigate(`/details/${book.id}`);
+                  }}
+                  book={book}
+                />
               </li>
             ))}
           </ul>

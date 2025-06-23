@@ -19,8 +19,7 @@
 }
 
 .header-nav-desktop {
-  position: absolute;
-  visibility: hidden;
+  display: none;
 }
 
 .header-logo {
@@ -79,6 +78,10 @@
   cursor: pointer;
 }
 
+.nav-search-bar-container {
+  display: none;
+}
+
 .mobile-nav-link {
   color: black;
   text-decoration: none;
@@ -120,7 +123,7 @@
   }
   
   .header-nav-desktop {
-    visibility: visible;
+    display: block;
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -129,11 +132,12 @@
     margin-right: 3rem;
     width: 600px;
 
-    .search-bar-container {
+    .nav-search-bar-container {
       display: block;
       position: relative;
       transform: translateY(0);
       margin-right: 0.5rem;
+      width: 500px;
 
       .search-bar {
         border: solid 1px var(--beige-bg-color);
@@ -162,7 +166,7 @@
 
   .nav-button {
     height: 30px;
-    width: 150px;
+    width: 160px;
     border: none;
     background-color: var(--brick-color);
     color: white;

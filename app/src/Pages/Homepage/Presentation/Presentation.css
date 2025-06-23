@@ -27,7 +27,7 @@
 .presentation-section::before {
   content: '';
   opacity: 0.6;
-  background-image: url('src/assets/jessica-ruscello-OQSCtabGkSY-unsplash.jpg');
+  background-image: url('/src/assets/jessica-ruscello-OQSCtabGkSY-unsplash.jpg');
   background-size: cover;
   background-position: center;
   height: 15.5rem;
@@ -71,10 +71,6 @@
   position: relative;
   }
 
-  /* .search-bar-container {
-    visibility: hidden;
-  } */
-
   .presentation-section {
     margin: 0;
 
@@ -89,6 +85,10 @@
       border-radius: 6px 0 0 6px;
       background-color: var(--brick-color);
     }
+  }
+
+  .search-bar-container-homepage {
+    visibility: hidden;
   }
 
   .presentation-container {

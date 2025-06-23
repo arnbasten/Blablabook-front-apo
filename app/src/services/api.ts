@@ -24,7 +24,7 @@ async function getFilteredBooks(searchTerm: string) {
 }
 
 // GET details d'un livre
-async function getBookDetails(bookId: number) {
+async function getBookDetails(bookId: string) {
   const response = await axiosInstance.get(`/books/${bookId}`)
 
   if (response.status !== 200) {

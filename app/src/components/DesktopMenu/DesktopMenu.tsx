@@ -9,7 +9,7 @@ export default function DesktopMenu({ toggleMenu }: DesktopMenuProps) {
     <img
       className='user-menu-icon'
       onClick={toggleMenu}
-      src='src/assets/icons/user_icon.svg'
+      src='/src/assets/icons/user_icon.svg'
       alt=''
     />
   );
