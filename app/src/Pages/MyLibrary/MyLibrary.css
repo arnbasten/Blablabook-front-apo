@@ -1,0 +1,224 @@
+:root {
+  --title-font1: 'Lexend Deca', sans-serif;
+  --title-font2: 'Quattrocento', serif;
+  --font-alice: 'Alice', serif;
+  --light-yellow-color: #EDCA8E;
+  --brick-color: #CE6852;
+  --green-color: #74866E;
+  --beige-bg-color: #E6E1DD;
+  --light-gray-bg-color: #F6F6F6;
+}
+
+  .main-container-library {
+    display: flex;
+    flex-direction: column;
+    /* margin: 3rem 0 5rem; */
+    position: relative;
+
+  }
+  .main-title {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    margin-top: 2.5rem;
+    position: relative;
+  }
+
+  h1{
+    text-align: center;
+    font-size: 18px;
+    font-family: var(--title-font2);
+    /* padding: 4rem 3rem; */
+    margin: 3rem 0 0;
+  }
+
+  .create-list-btn {
+    display: none;
+  }
+
+  .create-list-btn-mobile {
+    background-color: var(--light-gray-bg-color);
+    border: none;
+  }
+
+  .create-list-icon-mobile {
+    width: 55px;
+  }
+
+  .no-lists-message {
+    font-size: 14px;
+    text-align: center;
+    margin: 2rem 0;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .list-container {
+    height: 160px;
+    margin-bottom: 3rem;
+   
+  }
+
+  .my-lists-container {
+    /*width: 100%; */
+    display: flex;
+    flex-direction: column;
+    margin: 0.5rem 0;
+    padding: 0;
+  }
+
+  .my-list {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    background-color: var(--beige-bg-color);
+    height: 100%;
+    align-content: space-between;
+    cursor: pointer;
+  }
+
+  .list-title-mobile {
+    background-color: var(--green-color);
+    align-self: flex-start;
+    color: white;
+    font-family: var(--title-font1);
+    font-weight: bold;
+    font-size: 10px;
+    border-radius: 4px;
+    margin-left: 1.5rem;
+    padding: 0.1rem 5rem 0.1rem 1rem;
+    position: absolute;
+    transform: translateY(-50%);
+        
+  }
+
+  .desk-list-title {
+    display: none;
+  }
+
+  .books-in-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 2rem;
+  }
+
+  .book-cover {
+    width: 80px;
+    height: 116px;
+    border-radius: 0 8px 8px 0;
+    justify-content: center;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.3);
+  }
+
+
+/* responsive: 1024px */
+@media (min-width: 1024px) {
+
+  .search-bar-container.lists {
+    display: block;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 400px;
+    margin-left: 2rem;
+  }
+
+  h1 {
+    font-size: 22px;
+    margin: 0;
+  }
+
+  .create-list-btn-mobile {
+    display: none;
+  }
+
+  .create-list-btn {
+    display: block;
+    height: 30px;
+    width: 120px;
+    border: none;
+    background-color: var(--brick-color);
+    color: white;
+    font-family: var(--title-font1);
+    font-weight: 600;
+    font-size: 13px;
+    border-radius: 5px;
+    margin: 0.3rem;
+    cursor: pointer;
+  }
+
+  .main-title {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3rem 3rem 4rem;
+    margin-bottom: 4rem;
+  }
+  
+  .no-lists-message {
+    font-size: 16px;
+    margin: 4rem 0;
+  }
+
+  .list-container {
+    position: relative;
+    margin-bottom: 7rem;
+    height: 340px;
+  }
+
+  .my-list {
+    justify-content: space-around;
+    height: 100%;
+  }
+
+  .list-title-mobile {
+    display: none;
+
+  }
+  .desk-list-title {
+    position: absolute;
+    display: block;
+    color: black;
+    font-family: var(--title-font1);
+    font-weight: bold;
+    font-size: 16px;
+    height: 15px;
+    justify-content: center;
+    transform: translateY(-180%);
+
+  }
+
+  .book-cover {
+    width: 150px;
+    height: 234px;
+    align-self: flex-start;
+  }
+
+  .green-library {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 10px;
+    width: 350px;
+    background-color: var(--green-color);
+    border-radius: 3px 0 0 3px;
+    transform: translateY(-50%);
+  }
+
+  .green2 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 10px;
+    width: 350px;
+    background-color: var(--green-color);
+    border-radius: 0 3px 3px 0;
+    transform: translateY(50%);
+  }
+
+}

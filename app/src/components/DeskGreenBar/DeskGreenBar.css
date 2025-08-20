@@ -1,0 +1,17 @@
+
+.desk-green {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .desk-green {
+      display: block;
+      position: absolute;
+      bottom: 0;
+      height: 20px;
+      background-color: var(--green-color);
+      width: 500px;
+      border-radius: 0 4px 4px 0;
+      transform: translateY(50%);
+    }
+}

@@ -1,0 +1,17 @@
+.desk_yellow {
+    display: none;
+  }
+
+@media (min-width: 1024px) {
+  .desk_yellow {
+      background-color: var(--light-yellow-color);
+      display: block;
+      position: absolute;
+      height: 30px;
+      width: 600px;
+      top: 0;
+      left: 0;
+      transform: translateY(-50%);
+      border-radius: 0 6px 6px 0;
+    }
+}

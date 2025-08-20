@@ -1,0 +1,114 @@
+:root {
+  --title-font1: 'Lexend Deca', sans-serif;
+  --title-font2: 'Quattrocento', serif;
+  --font-alice: 'Alice', serif;
+  --light-yellow-color: #EDCA8E;
+  --brick-color: #CE6852;
+  --green-color: #74866E;
+  --beige-bg-color: #E6E1DD;
+  --light-gray-bg-color: #F6F6F6;
+  --dark-green: #4d5442;
+  --dark-yellow: #D38D26;
+}
+
+.presentation-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  margin-top: 0.5rem;
+
+  .desk_red {
+  visibility: hidden;
+  position: absolute;
+  }
+}
+
+.presentation-section::before {
+  content: '';
+  opacity: 0.6;
+  background-image: url('/src/assets/jessica-ruscello-OQSCtabGkSY-unsplash.jpg');
+  background-size: cover;
+  background-position: center;
+  height: 15.5rem;
+  position: relative;
+  }
+
+.presentation-container {
+  background-color: rgba(255, 255, 255, 0.6);
+  height: 11.5rem;
+  min-width: 22.375rem;
+  margin: 2rem 1rem 0;
+  padding: 1.5rem 1.5rem;
+  text-align: center;
+  border-radius: 0.5rem 0.5rem 0 0;
+  position: absolute;
+  bottom: 0;
+
+    h1 {
+    font-size: 12px;
+    font-family: var(--title-font1);
+    margin-bottom: 0.5rem;
+    }
+
+    p {
+      font-size: 10px;
+      font-family: var(--font-alice);
+      margin-bottom: 0.5rem;
+    }
+}
+
+/* responsive: 1024px */
+@media (min-width: 1024px) {
+  
+/* presentation section */
+  .presentation-section::before {
+  content: '';
+  opacity: 0.6;
+  background-image: url(src/assets/jessica-ruscello-OQSCtabGkSY-unsplash.jpg);
+  background-size: cover;
+  height: 500px;
+  position: relative;
+  }
+
+  .presentation-section {
+    margin: 0;
+
+    .desk_red {
+      visibility: visible;
+      height: 30px;
+      width: 600px;
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      transform: translateY(50%);
+      border-radius: 6px 0 0 6px;
+      background-color: var(--brick-color);
+    }
+  }
+
+  .search-bar-container-homepage {
+    visibility: hidden;
+  }
+
+  .presentation-container {
+    height: 20rem;
+    min-width: 22.375rem;
+    margin: 2rem 6rem 0;
+    padding: 1.5rem 1.5rem;
+    text-align: center;
+    border-radius: 10px;
+    align-self: center;
+    top: 0;
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 2rem;
+    }
+
+    p {
+      font-size: 16px;
+      margin-bottom: 1.5rem;
+    }
+  }
+}
