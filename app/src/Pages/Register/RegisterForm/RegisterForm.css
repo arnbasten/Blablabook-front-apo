@@ -1,0 +1,126 @@
+:root {
+  --title-font1: 'Lexend Deca', sans-serif;
+  --title-font2: 'Quattrocento', serif;
+  --font-alice: 'Alice', serif;
+  --light-yellow-color: #EDCA8E;
+  --brick-color: #CE6852;
+  --green-color: #74866E;
+  --beige-bg-color: #E6E1DD;
+  --light-gray-bg-color: #F6F6F6;
+  --dark-green: #4d5442;
+}
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .form-button {
+    height: 30px;
+    width: 80px;
+    border: none;
+    background-color: var(--brick-color);
+    color: white;
+    font-family: var(--title-font1);
+    font-weight: 600;
+    font-size: 13px;
+    border-radius: 5px;
+    margin: 0.3rem;
+    cursor: pointer;
+  }
+
+  .form-button:hover {
+    background-color: var(--dark-green);
+    transition: 300ms;
+  }
+}
+
+.input-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  label {
+    font-family: var(--title-font1);
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 0.2rem;
+    padding: 0;
+  }
+
+  .input {
+    margin-bottom: 1rem;
+    width: 300px;
+    border: solid 1px var(--beige-bg-color);
+    border-radius: 5px;
+    height: 36px;
+    padding: 0.5rem;
+  }
+
+  .input:focus, .input-error:focus {
+    border: solid 2px var(--light-yellow-color);
+    outline: var(--light-yellow-color);
+    font-size: 16px;
+  }
+
+  .input-error {
+    width: 300px;
+    border: solid 1px var(--brick-color);
+    border-radius: 5px;
+    height: 36px;
+    padding: 0.5rem;
+  }
+}
+
+.error-message {
+  margin-bottom: 1rem;
+  color: var(--brick-color);
+  font-weight: 600;
+  font-size: 13px;
+  text-align: center;
+}
+
+.no-message {
+  font-size: 13px;
+  margin-bottom: 0rem;
+  color: black;
+  visibility: hidden;
+  }
+
+@media (min-width: 1024px) {
+
+  .form-container {
+    margin: 2rem 2.5rem;
+    width: 500px;
+    align-self: flex-start;
+
+    .form-button {
+      transform: translateX(75px);
+    }
+  }
+
+  .input-card {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+
+    label {
+      margin-right: 1rem;
+      justify-self: center;
+      width: 8rem;
+      font-size: 14px;
+      padding-bottom: 0.5rem;
+    }
+
+    .input {
+      margin-bottom: 0;
+      
+    }
+  }
+
+  .error-message {
+    margin-bottom: 0;
+    text-align: left;
+  }
+ 
+}

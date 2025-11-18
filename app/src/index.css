@@ -1,0 +1,14 @@
+:root {
+--primary-bg-color: #F6F6F6;
+--title-font1: 'Lexend Deca', sans-serif;
+
+}
+
+body {
+  background-color: var(--primary-bg-color);
+  font-family: var(--title-font1);
+}
+
+main {
+  min-height: calc(100vh - 128px - 16px - 150px);
+}
