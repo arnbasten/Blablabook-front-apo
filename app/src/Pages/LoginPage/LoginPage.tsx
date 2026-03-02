@@ -13,6 +13,8 @@ export default function Login() {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    console.log('submit login');
+
     const formData = new FormData(e.target);
 
     const email = formData.get('email') as string;
